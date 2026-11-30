@@ -8,25 +8,27 @@ July 25, 2020
 **Academic Director** Dr. Agnes Kim  
 **Associate Academic Director** Dr. Cassandra Fallscheer
 
-Our final report is below. See [what I’d put in the public repo](#what-id-put-in-the-public-repo), the [file guide](#file-guide), or [how to run my code](#run-the-code). The [final report PDF](reports/SSP_The_Black_Rhinos_Final_Report.pdf) is here too.
+The final report below documents the observations, image reduction, and orbit determination for asteroid 2003 GE42. The repository also includes the [final report PDF](reports/SSP_The_Black_Rhinos_Final_Report.pdf), [instructions for running the code](#run-the-code), and a [file guide](#file-guide).
 
-## What I’d put in the public repo
+## Observation Data
 
-I’d start with the observations that went into our orbit calculation. The [Results](#results) section already has the three trial sets with Julian dates, right ascension, declination, and Earth-Sun vectors. If I add a data file, I’d make a small CSV from those tables, with the observing set, units, coordinate frame, and a reference to the report. I’d keep that separate from the 2000 VJ61 course test that runs with my Python code. The [MPC Explorer](https://data.minorplanetcenter.net/explorer/) has published observations under **149537** if I want to link readers to the public record.
+The [Results](#results) section presents the three observation sets used to determine the orbit of 2003 GE42. Each set includes Julian dates, right ascension and declination measurements, and Earth-Sun vectors. The repository also includes a [course test dataset for asteroid 2000 VJ61](code/Michelle_Dong_2020_OD/2020test.txt) for running the orbit-determination script. Published observations of 2003 GE42 are available under object number **149537** in the [Minor Planet Center Explorer](https://data.minorplanetcenter.net/explorer/).
 
-| Files in my archive | What I’d keep for GitHub |
+### Archived Data and Publication Notes
+
+| Archived material | Contents and publication notes |
 | --- | --- |
-| Observing requests | I’d leave the forms in the archive. They show how we planned the observations. If I want a planning example in the repo, I’d use one reviewed PDF for a given request. |
-| AstroImageJ measurement exports | The six files ending in `.xls` are tab-separated text tables. I’d use a small TSV or CSV excerpt if I want to show how we measured one frame. I’d start with the July 2 `Measurements1.xls` table and keep the column definitions, units, and frame attribution with the excerpt. |
-| Magnitude workbooks and reduction notes | I’d keep the working spreadsheets, Word notes, and screenshots in the archive and share the final values or a cleaned excerpt. The July 22 spreadsheet and the copy from email have different row counts and formulas, so I’d keep both in the archive. The Office files also carry author metadata and local file paths. |
-| FITS images and calibration frames | I’d leave the full image set in the archive. There are 40 FITS files, 33 distinct by checksum, and about 206 MiB of images. The July 2 headers include observer fields and local paths. If I need one example for how we reduced an image, I’d start with aligned July 2 frame 002 after checking permission to share it and cleaning the headers. I’d keep the observation time, filter, exposure, and WCS in that copy. |
-| MPC submission files | I’d link to the published observations or share the observation rows separately. The original `CUB.10.MPC.txt`, `CUB.10.XXX.txt`, and `CUB.10.MPC.zip` carry submission contact details. |
+| Observing requests | Planning forms record the target, proposed observing windows, and pointing information. The revised PDFs identified below are the preferred copies for documenting the scheduling process. |
+| AstroImageJ measurement exports | Six tab-separated tables use the `.xls` extension. The July 2 `Measurements1.xls` table provides a compact example of the single-frame measurement workflow. An excerpt should retain the column definitions, units, and frame attribution. |
+| Magnitude workbooks and reduction notes | The archive contains working spreadsheets, reduction notes, and screenshots. The July 22 workbook and the copy circulated by email contain different rows and formulas. Final measurements appear in the report. The working files include author metadata and local paths. |
+| FITS images and calibration frames | The archive contains 40 FITS files, 33 of which are distinct by checksum, totaling about 206 MiB. The July 2 headers include observer fields and local paths. Aligned July 2 frame 002 is a candidate for a reduction example, subject to permission to share it and removal of those fields. A public copy should retain the observation time, filter, exposure, and world coordinate system (WCS). |
+| Minor Planet Center submissions | The archived submission files contain contact details. The public records are accessible through the [Minor Planet Center Explorer](https://data.minorplanetcenter.net/explorer/). |
 
-### Which observing request I’d keep
+### Observing Request Revisions
 
-- **Request #2.** `Astro Observing Request #2.pdf` is the July 1 plan. Both July 2 revisions are real versions of the request. The tentative window changes from **05:50–06:50 UTC** in `Astro Observing Request # 2 Revision.pdf` to **05:35–07:05 UTC** in `Astro Observing Request # 2 Revision (2).pdf`. If I share one, I’d use **`Astro Observing Request # 2 Revision (2).pdf`**. I’d keep the earlier PDFs and both Word copies in the archive.
-- **Request #4.** `Astro Observing Request #4.pdf` is the July 13 plan. The revised PDF moves the plan to July 14 and updates the pointing and timing. If I share one, I’d use **`Astro Observing Request #4 Revision.pdf`**.
-- **Requests #3, #5, and #6.** I found one archived PDF for each. I’d keep them in the archive and use the report to explain what we observed.
+- **Request #2.** The original PDF covers the July 1 plan. The first July 2 revision gives a tentative window of **05:50–06:50 UTC**. The preferred archival PDF, `Astro Observing Request # 2 Revision (2).pdf`, updates the window to **05:35–07:05 UTC**. The archive also includes the earlier PDFs and two editable Word copies.
+- **Request #4.** The original PDF covers July 13. The preferred archival PDF, `Astro Observing Request #4 Revision.pdf`, moves the plan to July 14 and updates the pointing and observing window.
+- **Requests #3, #5, and #6.** The archive contains one PDF for each request. The report documents the observations used in the analysis.
 
 ## Abstract
 
