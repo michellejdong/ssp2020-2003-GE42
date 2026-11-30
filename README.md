@@ -122,8 +122,7 @@ To find the right ascension and declination of the asteroid, we continue to empl
 For each of these stars, we found and recorded the corresponding source-sky counts of the asteroids and stars in the measurement table of AstroImageJ. The magnitude of the asteroid $`m_1`$ could then be determined with the equation 
 
 ```math
-m_1 = m_2 -2.5\log_{10} \frac{F_1}{F_2}
-\tag{1}
+m_1 = m_2 -2.5\log_{10} \frac{F_1}{F_2}\qquad \text{(1)}
 ```
 
  where $`m_2`$ is the reported magnitude of the star from UCAC4 or UCAC5, $`F_1`$ is the count value of the asteroid, and $`F_2`$ is the count value of the star. After repeating this calculation using each of the reference stars separately, we took the average of all of the $`m_1`$ outputs to determine a more accurate value for the magnitude of the asteroid.
@@ -169,53 +168,21 @@ Observation Time, Right Ascension, Declination, and Magnitude
 The Least Squres Plate Reduction (LSPR) code is useful for finding the right ascension $`\alpha`$ and declination $`\delta`$ coordinates for an object given its centroid, along with the centroid, right ascension and declination of other reference bodies. Using matrix multiplication, we can determine the six plate constants through least-squares operations in order to calculate the best linear model for our data. The uncertainty in the positioning of our unknown object can be determined from the right ascension, declination, plate constants and x and y coordinates. Since we want the most accurate approximation, we can perform a first derivative test for every plate constant and set each equal to zero. This ends up giving us 6 equations, and 6 unknowns. Using these relationships, we can combine them to create 2 new matrix equations which will return the plate constants needed to determine either the right ascension or the declination for our unknown object.
 
 ```math
-\begin{bmatrix}
-b_{1} \\
-a_{11} \\
-a_{12} \\
-\end{bmatrix} = 
-\begin{bmatrix}
-N & \Sigma x_{i} & \Sigma y_{i} \\
-\Sigma x_{i} & \Sigma x_{i}^2 & \Sigma x_{i} y_{i} \\
-\Sigma y_{i}  & \Sigma x_{i} y_{i}  & \Sigma y_{i}^2  \\
-\end{bmatrix}^{-1}
-\begin{bmatrix}
-\Sigma \alpha_{i} \\
-\Sigma \alpha_{i} x_{i} \\
-\Sigma \alpha_{i} y_{i} \\
-\end{bmatrix}
-\tag{2}
+\begin{bmatrix} b_{1} \\ a_{11} \\ a_{12} \\ \end{bmatrix} = \begin{bmatrix} N & \Sigma x_{i} & \Sigma y_{i} \\ \Sigma x_{i} & \Sigma x_{i}^2 & \Sigma x_{i} y_{i} \\ \Sigma y_{i}  & \Sigma x_{i} y_{i}  & \Sigma y_{i}^2  \\ \end{bmatrix}^{-1} \begin{bmatrix} \Sigma \alpha_{i} \\ \Sigma \alpha_{i} x_{i} \\ \Sigma \alpha_{i} y_{i} \\ \end{bmatrix}\qquad \text{(2)}
 ```
 
 ```math
-\begin{bmatrix}
-b_{2} \\
-a_{21} \\
-a_{22} \\
-\end{bmatrix} = 
-\begin{bmatrix}
-N & \Sigma x_{i} & \Sigma y_{i} \\
-\Sigma x_{i} & \Sigma x_{i}^2 & \Sigma x_{i} y_{i} \\
-\Sigma y_{i}  & \Sigma x_{i} y_{i}  & \Sigma y_{i}^2  \\
-\end{bmatrix}^{-1}
-\begin{bmatrix}
-\Sigma \delta_{i} \\
-\Sigma \delta_{i} x_{i} \\
-\Sigma \delta_{i} y_{i} \\
-\end{bmatrix}
-\tag{3}
+\begin{bmatrix} b_{2} \\ a_{21} \\ a_{22} \\ \end{bmatrix} = \begin{bmatrix} N & \Sigma x_{i} & \Sigma y_{i} \\ \Sigma x_{i} & \Sigma x_{i}^2 & \Sigma x_{i} y_{i} \\ \Sigma y_{i}  & \Sigma x_{i} y_{i}  & \Sigma y_{i}^2  \\ \end{bmatrix}^{-1} \begin{bmatrix} \Sigma \delta_{i} \\ \Sigma \delta_{i} x_{i} \\ \Sigma \delta_{i} y_{i} \\ \end{bmatrix}\qquad \text{(3)}
 ```
 
 With the plate constants from the two above equations, we can determine the right ascension and declination using the equations below:
 
 ```math
-\alpha = b_1 + a_{11} x + a_{12} y
-\tag{4}
+\alpha = b_1 + a_{11} x + a_{12} y\qquad \text{(4)}
 ```
 
 ```math
-\delta = b_2 + a_{21} x + a_{22} y
-\tag{5}
+\delta = b_2 + a_{21} x + a_{22} y\qquad \text{(5)}
 ```
 
 ## Orbit Determination
@@ -453,8 +420,7 @@ The Orbital Elements and Their Range
 To facilitate our calculations, we start with some variable transformations. The standard equation of motion is 
 
 ```math
-\frac{\mathrm{d}^2 \vec{r}}{\mathrm{d}t^2} = -\mu \frac{\vec{r}}{r^3} \;\;\;\;\;\; \mu = G(M_{\bigodot} + m_2)
-\tag{6}
+\frac{\mathrm{d}^2 \vec{r}}{\mathrm{d}t^2} = -\mu \frac{\vec{r}}{r^3} \;\;\;\;\;\; \mu = G(M_{\bigodot} + m_2)\qquad \text{(6)}
 ```
 
  where $`M_{\bigodot}`$ is the mass of the Sun and $`m_2`$ is the mass of the asteroid. Since the asteroid’s mass $`m_2`$ is negligible, we can adopt the constant $`k = \sqrt{GM_{\bigodot}}`$ and assume that $`k^2 = \mu`$. The value $`k = 0.01720209895`$ has been determined to a high degree of accuracy. In fact, it is known to a greater degree of accuracy than either of $`G`$ or $`M_{\bigodot}`$, so calculating $`k`$ from the formula $`k = \sqrt{GM_{\bigodot}}`$ is unnecessary.
@@ -462,15 +428,13 @@ To facilitate our calculations, we start with some variable transformations. The
 We now attempt to eliminate $`\mu`$ from the standard equation of motion by adopting a new unit of time $`\tau`$, also known as Gaussian days. If we define $`t = k\tau`$, we get that 
 
 ```math
-\mathrm{d}\tau^2 = k^2\mathrm{d}t^2.
-\tag{7}
+\mathrm{d}\tau^2 = k^2\mathrm{d}t^2.\qquad \text{(7)}
 ```
 
  Thus, the standard equation of motion simplifies to 
 
 ```math
-\frac{\mathrm{d}^2 \vec{r}}{\mathrm{d}\tau^2} = -\frac{\vec{r}}{r^3}
-\tag{8}
+\frac{\mathrm{d}^2 \vec{r}}{\mathrm{d}\tau^2} = -\frac{\vec{r}}{r^3}\qquad \text{(8)}
 ```
 
  due to a coordinate transformation.
@@ -500,8 +464,7 @@ We use the Newton-Raphson method in order to determine $`\Delta E`$ as part of t
 For any asteroid, it is well-known that its orbital plane passes through the Sun. As a result, when we have three position vectors of the same asteroid $`\vec{r_1}`$, $`\vec{r_2}`$, and $`\vec{r_3}`$, we can express $`r_2`$ as a linear combination of $`r_1`$ and $`r_3`$: 
 
 ```math
-\vec{r_2} = c_1(\vec{r_1}+c_3\vec{r_3}).
-\tag{9}
+\vec{r_2} = c_1(\vec{r_1}+c_3\vec{r_3}).\qquad \text{(9)}
 ```
 
  Because the angular momentum vector is perpendicular to the orbital plane, the velocity vectors $`\dot{\vec{r_1}}`$, $`\dot{\vec{r_2}}`$, and $`\dot{\vec{r_3}}`$ are perpendicular to the angular momentum vector $`\vec{h}`$. Thus, we can express $`\vec{r_1}`$ and $`\vec{r_3}`$ as linear combinations of $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$: 
@@ -509,8 +472,7 @@ For any asteroid, it is well-known that its orbital plane passes through the Sun
 <a id="equation-r1fg"></a>
 
 ```math
-\vec{r_1} = f_1\vec{r_2}+g_1\vec{r_2}
-\tag{10}
+\vec{r_1} = f_1\vec{r_2}+g_1\vec{r_2}\qquad \text{(10)}
 ```
 
  
@@ -518,29 +480,19 @@ For any asteroid, it is well-known that its orbital plane passes through the Sun
 <a id="equation-r3fg"></a>
 
 ```math
-\vec{r_3} = f_3\vec{r_2}+g_3\vec{r_2},
-\tag{11}
+\vec{r_3} = f_3\vec{r_2}+g_3\vec{r_2},\qquad \text{(11)}
 ```
 
  which, when taken together, yield 
 
 ```math
-\begin{aligned}
-\vec{r_2} 
-&= c_1\left(f_1\vec{r_2}+g_1\dot{\vec{r_2}}\right)+c_3\left(f_3\vec{r_2}+g_3\dot{\vec{r_2}}\right) \\
-&= \vec{r_2}\left(c_1f_1+c_3f_3\right) + \dot{\vec{r_2}}\left(c_1g_1+c_3g_3\right).
-\end{aligned}
-\tag{12}
+\begin{aligned} \vec{r_2} &= c_1\left(f_1\vec{r_2}+g_1\dot{\vec{r_2}}\right)+c_3\left(f_3\vec{r_2}+g_3\dot{\vec{r_2}}\right) \\ &= \vec{r_2}\left(c_1f_1+c_3f_3\right) + \dot{\vec{r_2}}\left(c_1g_1+c_3g_3\right). \end{aligned}\qquad \text{(12)}
 ```
 
 Combining the same terms and equating the coefficients of $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$ in the above expression, we get: 
 
 ```math
-\begin{aligned}
-c_{1}f_{1}+c_{3}f_{3} &=1 \\
-c_{1} g_{1}+c_{3} g_{3} &=0,
-\end{aligned}
-\tag{13}
+\begin{aligned} c_{1}f_{1}+c_{3}f_{3} &=1 \\ c_{1} g_{1}+c_{3} g_{3} &=0, \end{aligned}\qquad \text{(13)}
 ```
 
 which can be rearranged to give 
@@ -548,11 +500,7 @@ which can be rearranged to give
 <a id="equation-fgc"></a>
 
 ```math
-\begin{aligned}
-c_{1} = \frac{g_{3}}{f_{1} g_{3}-g_{1} f_{3}} \\
-c_{3} = \frac{-g_{1}}{f_{1} g_{3}-g_{1} f_{3}}
-\end{aligned}
-\tag{14}
+\begin{aligned} c_{1} = \frac{g_{3}}{f_{1} g_{3}-g_{1} f_{3}} \\ c_{3} = \frac{-g_{1}}{f_{1} g_{3}-g_{1} f_{3}} \end{aligned}\qquad \text{(14)}
 ```
 
 Now, consider the vectors $`\dot{\vec{r_1}}`$, $`\dot{\vec{r_2}}`$, $`\dot{\vec{r_3}}`$. Since they also all lie in the orbital plane, $`\dot{\vec{r_2}}`$ can be written as a linear combination of $`\dot{\vec{r_1}}`$ and $`\dot{\vec{r_3}}`$ in the following way:
@@ -560,12 +508,7 @@ Now, consider the vectors $`\dot{\vec{r_1}}`$, $`\dot{\vec{r_2}}`$, $`\dot{\vec{
 <a id="equation-fgd"></a>
 
 ```math
-\begin{aligned}
-\dot{\vec{r_2}} &=d_{1} \vec{r}_{1}+d_{3} \vec{r}_{3} \\
-\text { where } d_{1} &=\frac{-f_{3}}{f_{1} g_{3}-f_{3} g_{1}} \\
-\text { and } d_{3} &=\frac{f_{1}}{f_{1} g_{3}-f_{3} g_{1}}
-\end{aligned}
-\tag{15}
+\begin{aligned} \dot{\vec{r_2}} &=d_{1} \vec{r}_{1}+d_{3} \vec{r}_{3} \\ \text { where } d_{1} &=\frac{-f_{3}}{f_{1} g_{3}-f_{3} g_{1}} \\ \text { and } d_{3} &=\frac{f_{1}}{f_{1} g_{3}-f_{3} g_{1}} \end{aligned}\qquad \text{(15)}
 ```
 
 .
@@ -577,88 +520,61 @@ Ultimately, the Method of Gauss requires us to iteratively apply a process until
 First, we observe that 
 
 ```math
-f_1g_3 - f_3g_1 = \tau - \frac{\mu{\tau}^3}{6r_2^3}
-\tag{16}
+f_1g_3 - f_3g_1 = \tau - \frac{\mu{\tau}^3}{6r_2^3}\qquad \text{(16)}
 ```
 
  Making the substitutions $`\tau = {\tau}_3 - {\tau}_1`$, and $`u_2 = \frac{\mu}{r_2^3}`$ and it gives the following formulas for $`c_1`$ and $`c_3`$:\
 
 ```math
-\begin{aligned}
-    c_1 &\approx \frac{\tau_3}{\tau}\left(1 + \frac{u_2}{6}\left({\tau}^2 - {\tau}_3^2\right)\right)\\
-    c_3 &\approx -\frac{\tau_1}{\tau}\left(1 + \frac{u_2^2}{6}\left(\tau^2 - \tau_1^2\right)\right)
-    \end{aligned}
-\tag{17}
+\begin{aligned} c_1 &\approx \frac{\tau_3}{\tau}\left(1 + \frac{u_2}{6}\left({\tau}^2 - {\tau}_3^2\right)\right)\\ c_3 &\approx -\frac{\tau_1}{\tau}\left(1 + \frac{u_2^2}{6}\left(\tau^2 - \tau_1^2\right)\right) \end{aligned}\qquad \text{(17)}
 ```
 
 To make the last two equations more manageable, we let 
 
 ```math
-\begin{aligned}
-    A_1 &= \frac{\tau_3}{\tau}, B_1 = \frac{A_1}{6}(\tau^2 - \tau_3^2), \\
-    A_3 &= -\frac{\tau_1}{\tau}, B_3 = \frac{A_3}{6}(\tau^2 - \tau_1^2)
-\end{aligned}
-\tag{18}
+\begin{aligned} A_1 &= \frac{\tau_3}{\tau}, B_1 = \frac{A_1}{6}(\tau^2 - \tau_3^2), \\ A_3 &= -\frac{\tau_1}{\tau}, B_3 = \frac{A_3}{6}(\tau^2 - \tau_1^2) \end{aligned}\qquad \text{(18)}
 ```
 
  which gives us 
 
 ```math
-\begin{aligned}
-    c_1 &\approx A_1 + u_2B_1 \\
-    c_3 &\approx A_3 + u_2B_3
-\end{aligned}
-\tag{19}
+\begin{aligned} c_1 &\approx A_1 + u_2B_1 \\ c_3 &\approx A_3 + u_2B_3 \end{aligned}\qquad \text{(19)}
 ```
 
 Now, eq.([32](#equation-rho))gives 
 
 ```math
-\rho_{2} =\frac{c_{1} D_{21}+c_{2} D_{22}+c_{3} D_{23}}{c_{2} D_{0}}
-\tag{20}
+\rho_{2} =\frac{c_{1} D_{21}+c_{2} D_{22}+c_{3} D_{23}}{c_{2} D_{0}}\qquad \text{(20)}
 ```
 
  which simplifies to 
 
 ```math
-\rho_2 = \frac{(A_1+u_2B_1)D_{21} - D_{22} + (A_3 + u_2B_3)D_{23}}{-D_{o}}
-\tag{21}
+\rho_2 = \frac{(A_1+u_2B_1)D_{21} - D_{22} + (A_3 + u_2B_3)D_{23}}{-D_{o}}\qquad \text{(21)}
 ```
 
  Next, consider the fact that 
 
 ```math
-\begin{aligned}
-        &\vec{r_2} = \vec{\rho_2} - \vec{R_2}\\
-        \implies &\vec{r_2} \cdot \vec{r_2} =(\vec{\rho_2} - \vec{R_2}) \cdot (\vec{\rho_2} - \vec{R_2})\\
-        \implies &r_2^2 = \rho_2^2 + R_2^2 - 2\vec{\rho_2} \cdot \vec{R_2}\\
-        \implies &r_2^2 = \rho_2^2 + E\rho_2 + F\\
-    \end{aligned}
-\tag{22}
+\begin{aligned} &\vec{r_2} = \vec{\rho_2} - \vec{R_2}\\ \implies &\vec{r_2} \cdot \vec{r_2} =(\vec{\rho_2} - \vec{R_2}) \cdot (\vec{\rho_2} - \vec{R_2})\\ \implies &r_2^2 = \rho_2^2 + R_2^2 - 2\vec{\rho_2} \cdot \vec{R_2}\\ \implies &r_2^2 = \rho_2^2 + E\rho_2 + F\\ \end{aligned}\qquad \text{(22)}
 ```
 
  where $`E = -2(\hat{\rho_2} \cdot \vec{R})`$ and $`F = R_2^2`$. At this point, we have two equations: 
 
 ```math
-\begin{aligned}
-    \rho_2 &= A + \frac{{\mu}B}{r_2^3} \\
-    r_2^2 &= \rho_2^2 + E\rho_2 + F
-\end{aligned}
-\tag{23}
+\begin{aligned} \rho_2 &= A + \frac{{\mu}B}{r_2^3} \\ r_2^2 &= \rho_2^2 + E\rho_2 + F \end{aligned}\qquad \text{(23)}
 ```
 
  Plugging the first equation in for $`\rho_2`$ into the second equation and clearing denominators eventually results in an $`8^{th}`$ degree polynomial in $`r_2`$ of the form 
 
 ```math
-r_2^8 + ar_2^6 + br_2^3 + c = 0
-\tag{24}
+r_2^8 + ar_2^6 + br_2^3 + c = 0\qquad \text{(24)}
 ```
 
 with $`a = -(A^2 + AE + F)`$, $`b = -\mu (2AB+BE)`$, and $`c = -{\mu}^2B^2`$. Solving this polynomial equation using either the Newton-Raphson Method or a polynomial root-finder gives us an estimate of $`r_2`$. These estimates can be plugged into 
 
 ```math
-\rho_2 = A + \frac{{\mu}B}{r_2^3}
-\tag{25}
+\rho_2 = A + \frac{{\mu}B}{r_2^3}\qquad \text{(25)}
 ```
 
 In the case where the Scalar Equation of Lagrange returns more than one positive root $`r_2`$ that also has a positive corresponding $`\rho_2`$, we have to test all the possible combinations of roots and rhos with the Method of Gauss and select the final answers that make the most physical sense for our own asteroid.
@@ -668,15 +584,13 @@ In the case where the Scalar Equation of Lagrange returns more than one positive
 After deriving the initial magnitude of earth-asteroid vector of middle observation $`r_2`$, we can get the truncated second order f and g series along with known $`\tau`$: 
 
 ```math
-f_{i}=1-\frac{\mu}{2 r_{2}^{3}} \tau_{i}^{2}
-\tag{26}
+f_{i}=1-\frac{\mu}{2 r_{2}^{3}} \tau_{i}^{2}\qquad \text{(26)}
 ```
 
  and 
 
 ```math
-g_{i}=\tau_{i}-\frac{\mu}{6 r_{2}^{3}} \tau_{i}^{3},
-\tag{27}
+g_{i}=\tau_{i}-\frac{\mu}{6 r_{2}^{3}} \tau_{i}^{3},\qquad \text{(27)}
 ```
 
  $`c_1`$ ,$`c_3`$ from known $`u_2 = \frac{\mu}{r_2^{3}}`$: 
@@ -684,17 +598,13 @@ g_{i}=\tau_{i}-\frac{\mu}{6 r_{2}^{3}} \tau_{i}^{3},
 <a id="equation-equation-c1-c3-for-the-first-step"></a>
 
 ```math
-c_1 \approx \frac{\tau_3 - \frac{u_2 \tau_3^{3}}{6}}{\tau - \frac{u_2 \tau^{3}}{6}}
-\approx \frac{\tau_3}{\tau} (1 + \frac{u_2}{6}(\tau^{2} - \tau_3^{2}) ),
-\tag{28}
+c_1 \approx \frac{\tau_3 - \frac{u_2 \tau_3^{3}}{6}}{\tau - \frac{u_2 \tau^{3}}{6}} \approx \frac{\tau_3}{\tau} (1 + \frac{u_2}{6}(\tau^{2} - \tau_3^{2}) ),\qquad \text{(28)}
 ```
 
  
 
 ```math
-c_3 \approx \frac{-\tau_1 - \frac{u_2 \tau_3^{1}}{6}}{\tau - \frac{u_2 \tau^{3}}{6}}
-\approx \frac{-\tau_1}{\tau} (1 + \frac{u_2}{6}(\tau^{2} - \tau_1^{2}) ),
-\tag{29}
+c_3 \approx \frac{-\tau_1 - \frac{u_2 \tau_3^{1}}{6}}{\tau - \frac{u_2 \tau^{3}}{6}} \approx \frac{-\tau_1}{\tau} (1 + \frac{u_2}{6}(\tau^{2} - \tau_1^{2}) ),\qquad \text{(29)}
 ```
 
  and $`d_1`$, $`d_3`$ from f and g series: 
@@ -702,11 +612,7 @@ c_3 \approx \frac{-\tau_1 - \frac{u_2 \tau_3^{1}}{6}}{\tau - \frac{u_2 \tau^{3}}
 <a id="equation-equation-d1-d3"></a>
 
 ```math
-\begin{aligned}
-d_{1} &=\frac{-f_{3}}{f_{1} g_{3}-f_{3} g_{1}} \\
-d_{3} &=\frac{f_{1}}{f_{1} g_{3}-f_{3} g_{1}}. 
-\end{aligned}
-\tag{30}
+\begin{aligned} d_{1} &=\frac{-f_{3}}{f_{1} g_{3}-f_{3} g_{1}} \\ d_{3} &=\frac{f_{1}}{f_{1} g_{3}-f_{3} g_{1}}. \end{aligned}\qquad \text{(30)}
 ```
 
  With $`c_1`$ and $`c_3`$, we can get
@@ -714,12 +620,7 @@ d_{3} &=\frac{f_{1}}{f_{1} g_{3}-f_{3} g_{1}}.
 <a id="equation-equation-rho-from-c-and-d"></a>
 
 ```math
-\begin{aligned}
-\rho_{1} &=\frac{c_{1} D_{11}+c_{2} D_{12}+c_{3} D_{13}}{c_{1} D_{o}} \\
-\rho_{2} &=\frac{c_{1} D_{21}+c_{2} D_{22}+c_{3} D_{23}}{c_{2} D_{o}} \\
-\rho_{3} &=\frac{c_{1} D_{31}+c_{2} D_{32}+c_{3} D_{33}}{c_{3} D_{o}},
-\end{aligned}
-\tag{31}
+\begin{aligned} \rho_{1} &=\frac{c_{1} D_{11}+c_{2} D_{12}+c_{3} D_{13}}{c_{1} D_{o}} \\ \rho_{2} &=\frac{c_{1} D_{21}+c_{2} D_{22}+c_{3} D_{23}}{c_{2} D_{o}} \\ \rho_{3} &=\frac{c_{1} D_{31}+c_{2} D_{32}+c_{3} D_{33}}{c_{3} D_{o}}, \end{aligned}\qquad \text{(31)}
 ```
 
  which then allows us to compute 
@@ -727,30 +628,19 @@ d_{3} &=\frac{f_{1}}{f_{1} g_{3}-f_{3} g_{1}}.
 <a id="equation-rho"></a>
 
 ```math
-\begin{aligned}
-\vec{\rho_{1}} &= \hat{\rho_{1}} \cdot \rho_{1} \\
-\vec{\rho_{2}} &= \hat{\rho_{2}} \cdot \rho_{2} \\
-\vec{\rho_{3}} &= \hat{\rho_{3}} \cdot \rho_{3},
-\end{aligned}
-\tag{32}
+\begin{aligned} \vec{\rho_{1}} &= \hat{\rho_{1}} \cdot \rho_{1} \\ \vec{\rho_{2}} &= \hat{\rho_{2}} \cdot \rho_{2} \\ \vec{\rho_{3}} &= \hat{\rho_{3}} \cdot \rho_{3}, \end{aligned}\qquad \text{(32)}
 ```
 
  and thus get 
 
 ```math
-\begin{aligned}
-\vec{r_1} &= \vec{\rho_{1}} - \vec{R_1} \\
-\vec{r_2} &= \vec{\rho_{2}} - \vec{R_2} \\
-\vec{r_3} &= \vec{\rho_{3}} - \vec{R_3}.
-\end{aligned}
-\tag{33}
+\begin{aligned} \vec{r_1} &= \vec{\rho_{1}} - \vec{R_1} \\ \vec{r_2} &= \vec{\rho_{2}} - \vec{R_2} \\ \vec{r_3} &= \vec{\rho_{3}} - \vec{R_3}. \end{aligned}\qquad \text{(33)}
 ```
 
  As 
 
 ```math
-\dot{\vec{r_2}} =d_{1} \vec{r}_{1}+d_{3} \vec{r}_{3},
-\tag{34}
+\dot{\vec{r_2}} =d_{1} \vec{r}_{1}+d_{3} \vec{r}_{3},\qquad \text{(34)}
 ```
 
  we now have $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$.
@@ -758,26 +648,19 @@ d_{3} &=\frac{f_{1}}{f_{1} g_{3}-f_{3} g_{1}}.
 There are two possible methods of determining the true magnitude of the earth-asteroid vector $`r_2`$ after getting the initial set of $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$. One is switching to use the f and g functions which will be discussed in the later subsection. The other is continuing to use f and g series, but using the one to the third or fourth order instead of the truncated one to the second order as we have $`\dot{\vec{r_2}}`$ this time. To get a more accurate value, we use f and g series expansion to the fourth order: 
 
 ```math
-\begin{array}{l}
-f_{i}=1-\frac{\mu}{2 r_{2}^{3}} \tau_{i}^{2}+\frac{\mu\left(\vec{r}_{2} \cdot \dot{\vec{r}}_{2}\right)}{2 r_{2}^{5}} \tau_{i}^{3}+\ldots \\
-g_{i}=\tau_{i}-\frac{\mu}{6 r_{2}^{3}} \tau_{i}^{3}+\ldots
-\end{array}
-\tag{35}
+\begin{array}{l} f_{i}=1-\frac{\mu}{2 r_{2}^{3}} \tau_{i}^{2}+\frac{\mu\left(\vec{r}_{2} \cdot \dot{\vec{r}}_{2}\right)}{2 r_{2}^{5}} \tau_{i}^{3}+\ldots \\ g_{i}=\tau_{i}-\frac{\mu}{6 r_{2}^{3}} \tau_{i}^{3}+\ldots \end{array}\qquad \text{(35)}
 ```
 
  And instead of the truncated $`c_1`$ and $`c_3`$, we can get a more accurate value with the f and g series to the fourth order 
 
 ```math
-c_{1}=\frac{g_{3}}{f_{1} g_{3}-g_{1} f_{3}}
-\tag{36}
+c_{1}=\frac{g_{3}}{f_{1} g_{3}-g_{1} f_{3}}\qquad \text{(36)}
 ```
 
  
 
 ```math
-\text { and } 
-c_{3}=\frac{-g_{1}}{f_{1} g_{3}-g_{1} f_{3}}.
-\tag{37}
+c_{3}=\frac{-g_{1}}{f_{1} g_{3}-g_{1} f_{3}}.\qquad \text{(37)}
 ```
 
  Next, we can get and $`d_1`$, $`d_3`$ from f and g series according to eq.([30](#equation-equation-d1-d3)), $`\rho_1`$, $`\rho_2`$, and $`\rho_3`$ according to eq.([31](#equation-equation-rho-from-c-and-d)), and $`\dot{\vec{{r_2}}}`$ according to eq.([32](#equation-rho)), as they only depend on constant variables from observations and JPL-Horizons, and the f and g series. With $`\tau_1`$, $`\tau_3`$, new $`\vec{r_2}`$, and new $`\dot{\vec{{r_2}}}`$, we can attain a new f and g series expansion and we can proceed with the same procedures until the change in $`\vec{r_2}`$, $`\vec{\rho_2}`$, $`r_2`$, or $`{\rho_2}`$ is very small (to around $`10^{-12}`$). At that point, we can exit the loop and get a much closer $`\vec{r_2}`$ and $`\dot{\vec{{r_2}}}`$ compared to their real value. Thereupon, we can calculate the six orbital elements with the improved $`\vec{r_2}`$ and $`\dot{\vec{{r_2}}}`$.
@@ -789,15 +672,13 @@ After the first pass with f and g series, we have a new $`\vec{r_2}`$ and new $`
 From 
 
 ```math
-\vec{r}_{1}=f_{1} \vec{r}_{2}+g_{1} \dot{\vec{r}}_{2}
-\tag{38}
+\vec{r}_{1}=f_{1} \vec{r}_{2}+g_{1} \dot{\vec{r}}_{2}\qquad \text{(38)}
 ```
 
  and 
 
 ```math
-\vec{r}_{3}=f_{3} \vec{r}_{2}+g_{3} \dot{\vec{r}}_{2},
-\tag{39}
+\vec{r}_{3}=f_{3} \vec{r}_{2}+g_{3} \dot{\vec{r}}_{2},\qquad \text{(39)}
 ```
 
  and by converting them into the Cartesian coordinates, we get 
@@ -805,21 +686,13 @@ From
 <a id="equation-equation-xe-ye"></a>
 
 ```math
-\begin{aligned}
-x_{e} &=f x_{e 2}+g \dot{x}_{e 2} \\
-y_{e} &=f y_{e 2}+g \dot{y}_{e 2}.
-\end{aligned}
-\tag{40}
+\begin{aligned} x_{e} &=f x_{e 2}+g \dot{x}_{e 2} \\ y_{e} &=f y_{e 2}+g \dot{y}_{e 2}. \end{aligned}\qquad \text{(40)}
 ```
 
  As the true anomaly $`\nu`$ is the angle between the Perihelion vector $`\vec{P}`$ and the sun-asteroid vector $`\vec{r}`$, 
 
 ```math
-\begin{aligned}
-x_{e} &= r \cos\nu = a (\cos E - e) \\
-y_{e} &= r \sin \nu = a \sqrt{1 - e^{2}} \sin E,
-\end{aligned}
-\tag{41}
+\begin{aligned} x_{e} &= r \cos\nu = a (\cos E - e) \\ y_{e} &= r \sin \nu = a \sqrt{1 - e^{2}} \sin E, \end{aligned}\qquad \text{(41)}
 ```
 
  where $`a`$ is the semimajor axis, $`e`$ is the eccentricity, and $`E`$ is the eccentric anomaly. To derive $`f_i`$ and $`g_i`$, we convert eq.([40](#equation-equation-xe-ye)) to 
@@ -827,9 +700,7 @@ y_{e} &= r \sin \nu = a \sqrt{1 - e^{2}} \sin E,
 <a id="equation-fgfunc1"></a>
 
 ```math
-x_{e}\dot{y}_{e 2} 
-=f x_{e 2}\dot{y}_{e 2}+g \dot{x}_{e 2}\dot{y}_{e 2}
-\tag{42}
+x_{e}\dot{y}_{e 2} =f x_{e 2}\dot{y}_{e 2}+g \dot{x}_{e 2}\dot{y}_{e 2}\qquad \text{(42)}
 ```
 
  
@@ -837,9 +708,7 @@ x_{e}\dot{y}_{e 2}
 <a id="equation-fgfunc2"></a>
 
 ```math
-y_{e}\dot{x}_{e 2} 
-=f y_{e 2}\dot{x}_{e 2}+g \dot{y}_{e 2}\dot{x}_{e 2}.
-\tag{43}
+y_{e}\dot{x}_{e 2} =f y_{e 2}\dot{x}_{e 2}+g \dot{y}_{e 2}\dot{x}_{e 2}.\qquad \text{(43)}
 ```
 
  and 
@@ -847,9 +716,7 @@ y_{e}\dot{x}_{e 2}
 <a id="equation-fgfunc3"></a>
 
 ```math
-x_{e}y_{e 2}
-=f x_{e 2}y_{e 2}+g \dot{x}_{e 2}y_{e 2}
-\tag{44}
+x_{e}y_{e 2} =f x_{e 2}y_{e 2}+g \dot{x}_{e 2}y_{e 2}\qquad \text{(44)}
 ```
 
  
@@ -857,89 +724,55 @@ x_{e}y_{e 2}
 <a id="equation-fgfunc4"></a>
 
 ```math
-y_{e}x_{e 2} 
-=f y_{e 2}x_{e 2}+g \dot{y}_{e 2}x_{e 2}.
-\tag{45}
+y_{e}x_{e 2} =f y_{e 2}x_{e 2}+g \dot{y}_{e 2}x_{e 2}.\qquad \text{(45)}
 ```
 
  Subtracting eq.([43](#equation-fgfunc2)) from eq.([42](#equation-fgfunc1)) and subtracting eq.([45](#equation-fgfunc4)) from eq.([44](#equation-fgfunc3)), we get 
 
 ```math
-\begin{aligned}
-f_{i}&=\frac{x_{i} \dot{y}_{2}-y_{i} \dot{x}_{2}}{x_{2} \dot{y}_{2}-y_{2} \dot{x}_{2}}\\
-g_{i}&=\frac{y_{i} x_{2}-x_{i} y_{2}}{x_{2} \dot{y}_{2}-y_{2} \dot{x}_{2}}.
-\end{aligned}
-\tag{46}
+\begin{aligned} f_{i}&=\frac{x_{i} \dot{y}_{2}-y_{i} \dot{x}_{2}}{x_{2} \dot{y}_{2}-y_{2} \dot{x}_{2}}\\ g_{i}&=\frac{y_{i} x_{2}-x_{i} y_{2}}{x_{2} \dot{y}_{2}-y_{2} \dot{x}_{2}}. \end{aligned}\qquad \text{(46)}
 ```
 
  From 
 
 ```math
-\begin{aligned}
-x_{e} &= r \cos\nu = a (\cos E - e) \\
-y_{e} &= r \sin \nu = a \sqrt{1 - e^{2}} \sin E,
-\end{aligned}
-\tag{47}
+\begin{aligned} x_{e} &= r \cos\nu = a (\cos E - e) \\ y_{e} &= r \sin \nu = a \sqrt{1 - e^{2}} \sin E, \end{aligned}\qquad \text{(47)}
 ```
 
  we get 
 
 ```math
-\begin{aligned}
-\dot{x_{e}} &= -a \sin (E) \dot{E} \\
-\dot{y_{e}} &= a \sqrt{1 - e^{2}} \cos(E)\dot{E},
-\end{aligned}
-\tag{48}
+\begin{aligned} \dot{x_{e}} &= -a \sin (E) \dot{E} \\ \dot{y_{e}} &= a \sqrt{1 - e^{2}} \cos(E)\dot{E}, \end{aligned}\qquad \text{(48)}
 ```
 
  and, as 
 
 ```math
-\dot{E} = \frac{dE}{dt} = \frac{\sqrt{\mu a}}{a r},
-\tag{49}
+\dot{E} = \frac{dE}{dt} = \frac{\sqrt{\mu a}}{a r},\qquad \text{(49)}
 ```
 
  
 
 ```math
-n = \sqrt{\frac{\mu}{a^{3}}} = \frac{h}{a^{2} \sqrt{1 - e^{2}}},
-\tag{50}
+n = \sqrt{\frac{\mu}{a^{3}}} = \frac{h}{a^{2} \sqrt{1 - e^{2}}},\qquad \text{(50)}
 ```
 
  and 
 
 ```math
-x_{2} \dot{y}_{2}-y_{2} \dot{x}_{2} = h,
-\tag{51}
+x_{2} \dot{y}_{2}-y_{2} \dot{x}_{2} = h,\qquad \text{(51)}
 ```
 
  along with the Kepler’s equation, we get 
 
 ```math
-\begin{aligned}
-f_i &= \frac{a (\cos E_i - e) \cdot a \sqrt{1 - e^{2}} \cos(E_2)\cdot \frac{\sqrt{\mu a}}{a r_2} - a \sqrt{1 - e^{2}} \sin E_i \cdot a \sin (E_2) \cdot \frac{\sqrt{\mu a}}{a r_2}}{h} \\
-& = \frac{a^{2}}{h} \cdot \dot{E_2} \sqrt{1 - e^{2}}
-[(\cos E_i - e) \cos E_2 + \sin E_i \sin E_2]\\
-& = \frac{a}{r_2}[cos(E_i - E_2) - ecos(E_2)]\\
-& = \frac{a}{r_2}[cos(E_i - E_2) - (1 - \frac{a}{r_2})]\\
-& = 1 - \frac{a}{r_2}[1 - \cos (E_i - E_2)]\\
-& = 1-\frac{a}{r_{2}}\left[1-\cos \Delta E_{i}\right]\\
-\end{aligned}
-\tag{52}
+\begin{aligned} f_i &= \frac{a (\cos E_i - e) \cdot a \sqrt{1 - e^{2}} \cos(E_2)\cdot \frac{\sqrt{\mu a}}{a r_2} - a \sqrt{1 - e^{2}} \sin E_i \cdot a \sin (E_2) \cdot \frac{\sqrt{\mu a}}{a r_2}}{h} \\ & = \frac{a^{2}}{h} \cdot \dot{E_2} \sqrt{1 - e^{2}} [(\cos E_i - e) \cos E_2 + \sin E_i \sin E_2]\\ & = \frac{a}{r_2}[cos(E_i - E_2) - ecos(E_2)]\\ & = \frac{a}{r_2}[cos(E_i - E_2) - (1 - \frac{a}{r_2})]\\ & = 1 - \frac{a}{r_2}[1 - \cos (E_i - E_2)]\\ & = 1-\frac{a}{r_{2}}\left[1-\cos \Delta E_{i}\right]\\ \end{aligned}\qquad \text{(52)}
 ```
 
  and 
 
 ```math
-\begin{aligned}
-g_i &= \frac{a \sqrt{1 - e^{2}} \sin E_i \cdot a (\cos E_2 - e) - a (\cos E_i - e) \cdot a \sqrt{1 - e^{2}} \sin E_2}{h}\\
-& =  \frac{a^{2}}{h} \sqrt{1 - e^{2}}[\sin E_i (\cos E_2 - e) - (\cos E_i - e)\sin E_2]\\
-& =  \frac{a^{2}}{\sqrt{\mu a (1 - e^{2})}} \sqrt{1 - e^{2}}[\sin E_i (\cos E_2 - e) - (\cos E_i - e)\sin E_2]\\
-& = \sqrt{\frac{a^{3}}{\mu}} \cdot \sqrt{1 - e^{2}}[\sin E_i (\cos E_2 - e) - (\cos E_i - e)\sin E_2]\\
-& = \frac{1}{n} [\sin E_i (\cos E_2 - E) - (\cos E_i - e) \sin E_2]\\
-& = \tau_{i}+\frac{1}{n}\left[\sin \Delta E_{i}-\Delta E_{i}\right].\\
-\end{aligned}
-\tag{53}
+\begin{aligned} g_i &= \frac{a \sqrt{1 - e^{2}} \sin E_i \cdot a (\cos E_2 - e) - a (\cos E_i - e) \cdot a \sqrt{1 - e^{2}} \sin E_2}{h}\\ & =  \frac{a^{2}}{h} \sqrt{1 - e^{2}}[\sin E_i (\cos E_2 - e) - (\cos E_i - e)\sin E_2]\\ & =  \frac{a^{2}}{\sqrt{\mu a (1 - e^{2})}} \sqrt{1 - e^{2}}[\sin E_i (\cos E_2 - e) - (\cos E_i - e)\sin E_2]\\ & = \sqrt{\frac{a^{3}}{\mu}} \cdot \sqrt{1 - e^{2}}[\sin E_i (\cos E_2 - e) - (\cos E_i - e)\sin E_2]\\ & = \frac{1}{n} [\sin E_i (\cos E_2 - E) - (\cos E_i - e) \sin E_2]\\ & = \tau_{i}+\frac{1}{n}\left[\sin \Delta E_{i}-\Delta E_{i}\right].\\ \end{aligned}\qquad \text{(53)}
 ```
 
  From the derieved equation, 
@@ -947,8 +780,7 @@ g_i &= \frac{a \sqrt{1 - e^{2}} \sin E_i \cdot a (\cos E_2 - e) - a (\cos E_i - 
 <a id="equation-f-function"></a>
 
 ```math
-f_{i}=1-\frac{a}{r_{2}}\left[1-\cos \Delta E_{i}\right]
-\tag{54}
+f_{i}=1-\frac{a}{r_{2}}\left[1-\cos \Delta E_{i}\right]\qquad \text{(54)}
 ```
 
  
@@ -956,59 +788,43 @@ f_{i}=1-\frac{a}{r_{2}}\left[1-\cos \Delta E_{i}\right]
 <a id="equation-g-function"></a>
 
 ```math
-g_{i}=\tau_{i}+\frac{1}{n}\left[\sin \Delta E_{i}-\Delta E_{i}\right],
-\tag{55}
+g_{i}=\tau_{i}+\frac{1}{n}\left[\sin \Delta E_{i}-\Delta E_{i}\right],\qquad \text{(55)}
 ```
 
  $`\Delta E_{i}`$ should be obtained first. According to Kepler equation, we have 
 
 ```math
-\begin{aligned}
-n(t_i - \tau) &= E_i - e\sin E_i \\
-n(t_2 - \tau) &= E_2 - e\sin E_2 \implies\\ 
-n(t_i - t_2) &= E_i - E_2 - e\sin E_i + e\sin E_2 \implies\\ 
-n(t_i - t_2) & = E_i - E_2 - e\sin(E_2 + \Delta E_i) + e \sin E_2 \implies\\ 
-n \Delta t &= \Delta E_i - e \cos E_2 \sin \Delta E_i + e \sin E_2 (1 - \cos \Delta E_i).
-\end{aligned}
-\tag{56}
+\begin{aligned} n(t_i - \tau) &= E_i - e\sin E_i \\ n(t_2 - \tau) &= E_2 - e\sin E_2 \implies\\ n(t_i - t_2) &= E_i - E_2 - e\sin E_i + e\sin E_2 \implies\\ n(t_i - t_2) & = E_i - E_2 - e\sin(E_2 + \Delta E_i) + e \sin E_2 \implies\\ n \Delta t &= \Delta E_i - e \cos E_2 \sin \Delta E_i + e \sin E_2 (1 - \cos \Delta E_i). \end{aligned}\qquad \text{(56)}
 ```
 
  To get our true $`\Delta E_i`$, we employ Newton-Raphson method.Here, let $`x = \Delta E_i,`$ 
 
 ```math
-\begin{aligned}
-e \cos E_2 &= 1 - \frac{r_2}{a}\\
-e \sin E_2 &= \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}},\\
-\end{aligned}
-\tag{57}
+\begin{aligned} e \cos E_2 &= 1 - \frac{r_2}{a}\\ e \sin E_2 &= \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}},\\ \end{aligned}\qquad \text{(57)}
 ```
 
  we have 
 
 ```math
-f(x) = x - (1 - \frac{r_2}{a}) \sin x + \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} (1 - \cos x) - n \Delta t
-\tag{58}
+f(x) = x - (1 - \frac{r_2}{a}) \sin x + \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} (1 - \cos x) - n \Delta t\qquad \text{(58)}
 ```
 
  
 
 ```math
-f'(x) = 1 - (1 - \frac{r_2}{a}) \cos x + \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} \sin x.
-\tag{59}
+f'(x) = 1 - (1 - \frac{r_2}{a}) \cos x + \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} \sin x.\qquad \text{(59)}
 ```
 
  Before enter the iterations, we need to decide our initial $`x`$ value. When $`e \leq 1`$, $`x_0 = n \Delta t`$ is chosen. Otherwise, 
 
 ```math
-x_0 = n \Delta t \pm 0.85 e - \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}}
-\tag{60}
+x_0 = n \Delta t \pm 0.85 e - \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}}\qquad \text{(60)}
 ```
 
  where the \[$`\pm`$\] matches the sign of 
 
 ```math
-[\frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} \cos(n \Delta t - \frac{ \vec{r_2} \cdot \dot {\vec{r_2}}}{n a^{2}}) + (1 - \frac{r_2}{a}) \sin(n \Delta t - \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}})]
-\tag{61}
+[\frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} \cos(n \Delta t - \frac{ \vec{r_2} \cdot \dot {\vec{r_2}}}{n a^{2}}) + (1 - \frac{r_2}{a}) \sin(n \Delta t - \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}})]\qquad \text{(61)}
 ```
 
  When the change in x approaches to zero (or $`10^{-12}`$ in our case, when $`\Delta E_i = x`$), and we exit the loop. Adopting this $`\Delta E_i`$ to eq.([54](#equation-f-function)) and eq.([55](#equation-g-function)), we have a more accurate new $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$.
@@ -1024,22 +840,19 @@ Once we have our $`\vec{r}`$ and $`\dot{\vec{v}}`$ vectors, we are able to deduc
 The general idea of the vector $`\vec{h}`$ is that since the asteroid will always move along a single plane, the vectors $`\vec{r}`$ and $`\dot{\vec{v}}`$ will always lie on the orbital plane as well. This means that their cross product will be perpendicular to the orbital plane. Since the angular momentum vector is known to be perpendicular to both the $`\vec{r}`$ and $`\dot{\vec{r}}`$ vectors, $`\vec{h}`$ is an important invariant that allows us to pin down the location of the asteroid. We know the angular momentum $`\vec{h}`$ is constant because 
 
 ```math
-\frac{d}{d t}(\vec{h})=\frac{d}{d t}(\vec{r} \times \dot{\vec{r}})=(\dot{\vec{r}} \times \dot{\vec{r}})+(\vec{r} \times \ddot{\vec{r}})=\vec{r} \times \ddot{\vec{r}}
-\tag{62}
+\frac{d}{d t}(\vec{h})=\frac{d}{d t}(\vec{r} \times \dot{\vec{r}})=(\dot{\vec{r}} \times \dot{\vec{r}})+(\vec{r} \times \ddot{\vec{r}})=\vec{r} \times \ddot{\vec{r}}\qquad \text{(62)}
 ```
 
  and 
 
 ```math
-\vec{r} \times \ddot{\vec{r}}=\vec{r} \times\left(-\mu \frac{\vec{r}}{r^{3}}\right)=-\mu\left(\frac{\vec{r} \times \vec{r}}{r^{3}}\right)=0,
-\tag{63}
+\vec{r} \times \ddot{\vec{r}}=\vec{r} \times\left(-\mu \frac{\vec{r}}{r^{3}}\right)=-\mu\left(\frac{\vec{r} \times \vec{r}}{r^{3}}\right)=0,\qquad \text{(63)}
 ```
 
  and thus 
 
 ```math
-\vec{h}=(\vec{r} \times \dot{\vec{r}})=c
-\tag{64}
+\vec{h}=(\vec{r} \times \dot{\vec{r}})=c\qquad \text{(64)}
 ```
 
  where c is a constant.
@@ -1049,31 +862,19 @@ In the following sections, we utilize the notation $`h_x`$, $`h_y`$, and $`h_z`$
 The vector $`\vec{h}`$ also allows us to find the perihelion vector $`\vec{P}`$, a vector that points from the Sun towards the point of the asteroid’s perihelion, as 
 
 ```math
-\begin{aligned}
-\vec{h} \times \ddot{\vec{r}} &=\vec{h} \times\left(-\mu \frac{\vec{r}}{r^{3}}\right) \\
-&=-\left(\frac{\mu}{r^{3}}\right) \vec{h} \times \vec{r} \\
-&=-\left(\frac{\mu}{r^{3}}\right)(\vec{r} \times \dot{\vec{r}}) \times \vec{r} \\
-&=-\left(\frac{\mu}{r^{3}}\right)[(\vec{r} \cdot \vec{r}) \dot{\vec{r}}-(\vec{r} \cdot \dot{\vec{r}}) \vec{r}]\\
-&=-\frac{\mu}{r^{3}}\left(r^{2} \dot{\vec{r}}-r \dot{r} \vec{r}\right) \\
-&=-\mu \left(\frac{r \vec{r}-\vec{r} \dot{r}}{r^{2}}\right) \\
-&=-\mu \frac{d}{d t}\left(\frac{\vec{r}}{r}\right) \\
-&=-\mu \frac{d \hat{r}}{d t}.
-\end{aligned}
-\tag{65}
+\begin{aligned} \vec{h} \times \ddot{\vec{r}} &=\vec{h} \times\left(-\mu \frac{\vec{r}}{r^{3}}\right) \\ &=-\left(\frac{\mu}{r^{3}}\right) \vec{h} \times \vec{r} \\ &=-\left(\frac{\mu}{r^{3}}\right)(\vec{r} \times \dot{\vec{r}}) \times \vec{r} \\ &=-\left(\frac{\mu}{r^{3}}\right)[(\vec{r} \cdot \vec{r}) \dot{\vec{r}}-(\vec{r} \cdot \dot{\vec{r}}) \vec{r}]\\ &=-\frac{\mu}{r^{3}}\left(r^{2} \dot{\vec{r}}-r \dot{r} \vec{r}\right) \\ &=-\mu \left(\frac{r \vec{r}-\vec{r} \dot{r}}{r^{2}}\right) \\ &=-\mu \frac{d}{d t}\left(\frac{\vec{r}}{r}\right) \\ &=-\mu \frac{d \hat{r}}{d t}. \end{aligned}\qquad \text{(65)}
 ```
 
  By integrating the equation above with respect to time, we get 
 
 ```math
-\vec{h} \times \dot{\vec{r}}=-(\mu \hat{r}+\vec{P}).
-\tag{66}
+\vec{h} \times \dot{\vec{r}}=-(\mu \hat{r}+\vec{P}).\qquad \text{(66)}
 ```
 
  And thus, the perihelion vector can be calculated as 
 
 ```math
-\vec{P} = -\vec{h} \times \dot{\vec{r}}-\hat{r},
-\tag{67}
+\vec{P} = -\vec{h} \times \dot{\vec{r}}-\hat{r},\qquad \text{(67)}
 ```
 
  where $`\hat{r}`$ is the unit vector in the direction of $`\vec{r}`$.
@@ -1083,8 +884,7 @@ The vector $`\vec{h}`$ also allows us to find the perihelion vector $`\vec{P}`$,
 The next step in determining the orbital elements is to calculate the semimajor axis. To do so, we use the Vis-Viva Equation, which states that
 
 ```math
-v^2 = \frac{2}{r} - \frac{1}{a}
-\tag{68}
+v^2 = \frac{2}{r} - \frac{1}{a}\qquad \text{(68)}
 ```
 
 where $`v = \dot{\vec{r}} \cdot \dot{\vec{r}}`$ is the velocity of the asteroid and $`r = \sqrt{\vec{r} \cdot \vec{r}}`$ is its distance from the Sun.
@@ -1100,8 +900,7 @@ Performing vector manipulations on the equation $`\vec{P} = -\vec{h} \times \dot
  where the last equation represents the polar form of an ellipse ($`e`$ = eccentricity, $`a`$ = semimajor axis). Equating the numerator and denominator, we obtain
 
 ```math
-h^2 = a(1-e^2) \implies e = \sqrt{1-\frac{h^2}{a}}
-\tag{69}
+h^2 = a(1-e^2) \implies e = \sqrt{1-\frac{h^2}{a}}\qquad \text{(69)}
 ```
 
 In addition, we also obtain the equality $`|P| = e`$.
@@ -1121,11 +920,7 @@ The inclination is the angle between the ecliptic plane and the orbital plane of
 The Longitude of Ascending Node can be expressed in two different ways in terms of its inclination. They are:
 
 ```math
-\begin{array}{l}
-\sin \Omega=\frac{h_{x}}{h \sin i} \\
-\cos \Omega=-\frac{h_{y}}{h \sin i}.
-\end{array}
-\tag{70}
+\begin{array}{l} \sin \Omega=\frac{h_{x}}{h \sin i} \\ \cos \Omega=-\frac{h_{y}}{h \sin i}. \end{array}\qquad \text{(70)}
 ```
 
 These two equations can be solved simultaneously to return one angle between $`0^{\circ}`$ and $`360^{\circ}`$.
@@ -1137,15 +932,13 @@ To calculate the argument of perihelion $`\omega`$, we write $`\omega = U - \nu`
 Doing some vector manipulations involving $`\hat{n}`$, we can obtain two equations for $`\cos{U}`$ and $`\sin{U}`$ respectively:
 
 ```math
-\cos U=\frac{r_x \cos \Omega+r_y \sin \Omega}{r}.
-\tag{71}
+\cos U=\frac{r_x \cos \Omega+r_y \sin \Omega}{r}.\qquad \text{(71)}
 ```
 
  
 
 ```math
-\sin U=\frac{z}{r \sin i}.
-\tag{72}
+\sin U=\frac{z}{r \sin i}.\qquad \text{(72)}
 ```
 
 Together, these two equations allow us to calculate the value of $`U`$ without ambiguity. Afterward, more vector manipulations yield
@@ -1185,8 +978,7 @@ The mean anomaly $`M`$ is simply defined to be equal to $`E-e\sin{E}`$. The Mean
 Like the Method of Gauss, the Method of Laplace takes in three observations and their corresponding Sun Vectors and outputs $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$. However, the Method of Laplace also takes $`\dot{\vec{R_2}}`$ as an input as well as the constant 
 
 ```math
-\frac{M_{Earth+Moon}}{M_{Sun}} = \frac{1}{328900.5}
-\tag{73}
+\frac{M_{Earth+Moon}}{M_{Sun}} = \frac{1}{328900.5}\qquad \text{(73)}
 ```
 
 The usage of extra constants, as well as the application of a truncated Taylor series early in the Method of Laplace makes it less accurate in predicting orbital elements than the Method of Gauss.
@@ -1194,11 +986,7 @@ The usage of extra constants, as well as the application of a truncated Taylor s
 The Method of Laplace starts by considering the Taylor expansions with respect to $`\tau`$ of $`\hat{\rho_1}-\hat{\rho_2}`$ and $`\hat{\rho_3}-\hat{\rho_2}`$, and truncates each Taylor expansion after two terms. Treating the two resulting equations as a system of equations allows us to solve for $`\dot{\hat{\rho}}`$ and $`\ddot{\hat{\rho}}`$, and ultimately results in the following two equations: 
 
 ```math
-\begin{aligned}
-        \dot{\hat{\rho_2}} &= \frac{{\tau_3}^2(\hat{\rho_1}-\hat{\rho_2}) - {\tau_1}^2(\hat{\rho_3}-\hat{\rho_2})}{\tau_1\tau_2\tau_3}\\
-        \ddot{\hat{\rho_2}} &= -2\frac{{\tau_3}(\hat{\rho_1}-\hat{\rho_2}) - {\tau_1}(\hat{\rho_3}-\hat{\rho_2})}{\tau_1\tau_2\tau_3}
-    \end{aligned}
-\tag{74}
+\begin{aligned} \dot{\hat{\rho_2}} &= \frac{{\tau_3}^2(\hat{\rho_1}-\hat{\rho_2}) - {\tau_1}^2(\hat{\rho_3}-\hat{\rho_2})}{\tau_1\tau_2\tau_3}\\ \ddot{\hat{\rho_2}} &= -2\frac{{\tau_3}(\hat{\rho_1}-\hat{\rho_2}) - {\tau_1}(\hat{\rho_3}-\hat{\rho_2})}{\tau_1\tau_2\tau_3} \end{aligned}\qquad \text{(74)}
 ```
 
  (where $`\tau_1 = t_3 - t_2`$, $`\tau_2 = t_3 - t_1`$, and $`\tau_3 = t_1 - t_2`$)
@@ -1208,36 +996,31 @@ Thus, we can calculate $`\dot{\hat{\rho_2}}`$ and $`\ddot{\hat{\rho_2}}`$ direct
 To solve for $`r_2`$ and $`\rho_2`$, we require two equations; one which takes $`r_2`$ as an input and returns $`\rho_2`$, and one which takes $`\rho_2`$ as an input and outputs $`r_2`$. One of the two equations which relate these two constants is the following:
 
 ```math
-\rho_2 = \frac{A}{{r_2}^3}-B
-\tag{75}
+\rho_2 = \frac{A}{{r_2}^3}-B\qquad \text{(75)}
 ```
 
  where 
 
 ```math
-A = \frac{\hat{\rho_2}\times\dot{\hat{\rho_2}\cdot\vec{R_2}}}{\hat{\rho_2}\times\dot{\hat{\rho_2}\cdot\ddot{\hat{\rho_2}}}}
-\tag{76}
+A = \frac{\hat{\rho_2}\times\dot{\hat{\rho_2}\cdot\vec{R_2}}}{\hat{\rho_2}\times\dot{\hat{\rho_2}\cdot\ddot{\hat{\rho_2}}}}\qquad \text{(76)}
 ```
 
  and 
 
 ```math
-B = \left(\frac{1+\frac{1}{328900.5}}{R_2^3}\right)A
-\tag{77}
+B = \left(\frac{1+\frac{1}{328900.5}}{R_2^3}\right)A\qquad \text{(77)}
 ```
 
  The other equation involving $`\rho_2`$ and $`r_2`$ is 
 
 ```math
-r_2^2 = \rho_2^2 + R_2^2 -2\rho_2(\hat{\rho_2}\cdot\hat{R_2})
-\tag{78}
+r_2^2 = \rho_2^2 + R_2^2 -2\rho_2(\hat{\rho_2}\cdot\hat{R_2})\qquad \text{(78)}
 ```
 
  which is just the result of expanding out the equality 
 
 ```math
-\vec{r_2}\cdot\vec{r_2} = (\vec{\rho_2} - \vec{R_2}) \cdot (\vec{\rho_2} - \vec{R_2})
-\tag{79}
+\vec{r_2}\cdot\vec{r_2} = (\vec{\rho_2} - \vec{R_2}) \cdot (\vec{\rho_2} - \vec{R_2})\qquad \text{(79)}
 ```
 
  Note that $`\hat{\rho_2}`$, $`\dot{\hat{\rho_2}}`$, $`\ddot{\hat{\rho_2}}`$, $`\vec{R_2}`$ are all constants, so the above two equations really only do depend on $`\rho_2`$ and $`r_2`$. Thus, we can iterate between the two equations to find the exact values of $`\rho_2`$ and $`r_2`$ in the following way:
@@ -1253,18 +1036,13 @@ r_2^2 = \rho_2^2 + R_2^2 -2\rho_2(\hat{\rho_2}\cdot\hat{R_2})
 Once we obtain $`r_2`$ and $`\rho_2`$, we can calculate $`\dot{\rho_2}`$ using the following equation: 
 
 ```math
-\dot{\rho_2} = -\frac{1}{2}\left(\frac{1}{r_2^3} - \frac{1+\frac{1}{328900.5}}{R_2^3}\right)\left[\frac{\hat{\rho_2} \times  \ddot{\hat{\rho_2}}\cdot\vec{R_2}}{\hat{\rho_2} \times \dot{\hat{\rho_2}} \cdot \ddot{\hat{\rho_2}}}\right]
-\tag{80}
+\dot{\rho_2} = -\frac{1}{2}\left(\frac{1}{r_2^3} - \frac{1+\frac{1}{328900.5}}{R_2^3}\right)\left[\frac{\hat{\rho_2} \times  \ddot{\hat{\rho_2}}\cdot\vec{R_2}}{\hat{\rho_2} \times \dot{\hat{\rho_2}} \cdot \ddot{\hat{\rho_2}}}\right]\qquad \text{(80)}
 ```
 
  Finally, $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$ can be determined from 
 
 ```math
-\begin{aligned}
-        \vec{r_2} &= \rho_2\hat{\rho_2} - \vec{R_2}\\
-        \dot{\vec{r_2}} &= \dot{\rho_2}\hat{\rho_2} + \rho_2\dot{\hat{\rho_2}} - \dot{\vec{R_2}}
-    \end{aligned}
-\tag{81}
+\begin{aligned} \vec{r_2} &= \rho_2\hat{\rho_2} - \vec{R_2}\\ \dot{\vec{r_2}} &= \dot{\rho_2}\hat{\rho_2} + \rho_2\dot{\hat{\rho_2}} - \dot{\vec{R_2}} \end{aligned}\qquad \text{(81)}
 ```
 
  where $`\vec{R_2}`$ and $`\dot{\vec{R_2}}`$ are both determined from JPL Horizons.\
