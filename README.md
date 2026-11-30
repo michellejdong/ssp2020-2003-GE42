@@ -8,17 +8,35 @@ July 25, 2020
 **Academic Director** Dr. Agnes Kim  
 **Associate Academic Director** Dr. Cassandra Fallscheer
 
-Our final report is below. I added a [file guide](#file-guide) with a link to each file and a quick note about what it’s for. You can also open the [original report PDF](reports/SSP_The_Black_Rhinos_Final_Report.pdf) or see [how to run the code](START-HERE.md#run-the-recovered-python-submission).
+Our final report is below. See [what I’d put in the public repo](#what-id-put-in-the-public-repo), the [file guide](#file-guide), or [how to run my code](#run-the-code). The [final report PDF](reports/SSP_The_Black_Rhinos_Final_Report.pdf) is here too.
+
+## What I’d put in the public repo
+
+I’d start with the observations that went into our orbit calculation. The [Results](#results) section already has the three trial sets with Julian dates, right ascension, declination, and Earth-Sun vectors. If I add a data file, I’d make a small CSV from those tables, with the observing set, units, coordinate frame, and a reference to the report. I’d keep that separate from the 2000 VJ61 course test that runs with my Python code. The [MPC Explorer](https://data.minorplanetcenter.net/explorer/) has published observations under **149537** if I want to link readers to the public record.
+
+| Files in my archive | What I’d keep for GitHub |
+| --- | --- |
+| Observing requests | I’d leave the forms in the archive. They show how we planned the observations. If I want a planning example in the repo, I’d use one reviewed PDF for a given request. |
+| AstroImageJ measurement exports | The six files ending in `.xls` are tab-separated text tables. I’d use a small TSV or CSV excerpt if I want to show how we measured one frame. I’d start with the July 2 `Measurements1.xls` table and keep the column definitions, units, and frame attribution with the excerpt. |
+| Magnitude workbooks and reduction notes | I’d keep the working spreadsheets, Word notes, and screenshots in the archive and share the final values or a cleaned excerpt. The July 22 spreadsheet and the copy from email have different row counts and formulas, so I’d keep both in the archive. The Office files also carry author metadata and local file paths. |
+| FITS images and calibration frames | I’d leave the full image set in the archive. There are 40 FITS files, 33 distinct by checksum, and about 206 MiB of images. The July 2 headers include observer fields and local paths. If I need one example for how we reduced an image, I’d start with aligned July 2 frame 002 after checking permission to share it and cleaning the headers. I’d keep the observation time, filter, exposure, and WCS in that copy. |
+| MPC submission files | I’d link to the published observations or share the observation rows separately. The original `CUB.10.MPC.txt`, `CUB.10.XXX.txt`, and `CUB.10.MPC.zip` carry submission contact details. |
+
+### Which observing request I’d keep
+
+- **Request #2.** `Astro Observing Request #2.pdf` is the July 1 plan. Both July 2 revisions are real versions of the request. The tentative window changes from **05:50–06:50 UTC** in `Astro Observing Request # 2 Revision.pdf` to **05:35–07:05 UTC** in `Astro Observing Request # 2 Revision (2).pdf`. If I share one, I’d use **`Astro Observing Request # 2 Revision (2).pdf`**. I’d keep the earlier PDFs and both Word copies in the archive.
+- **Request #4.** `Astro Observing Request #4.pdf` is the July 13 plan. The revised PDF moves the plan to July 14 and updates the pointing and timing. If I share one, I’d use **`Astro Observing Request #4 Revision.pdf`**.
+- **Requests #3, #5, and #6.** I found one archived PDF for each. I’d keep them in the archive and use the report to explain what we observed.
 
 ## Abstract
 
-As part of the SSP program, we collected observational data for 2003 GE42, a Mars-crossing asteroid, and attempted to improve the accuracy of future predictions by submitting our data to the Minor Planet Center. We performed astrometry on images from three separate remote observations to determine the asteroid’s right ascension and declination. In addition, we computed the asteroid’s approximate magnitude using three separate aperture photometry methods. Finally, we used the Method of Gauss to determine the position and velocity vectors of our asteroid, which then allowed us to compute 2003 GE42’s six orbital elements (semimajor axis ($a$), eccentricity ($e$), inclination ($i$), longitude of ascending node ($\Omega$) , argument of perihelion ($\omega$), and mean anomaly ($M$)). Overall, our team’s data agrees with the values provided by Jet Propulsion Laboratory (JPL) Horizons, indicating the precision of the current data from JPL Horizons. We also created a visualization of 2003 GE42’s orbit, as well as an implementation of the Method of Laplace.
+As part of the SSP program, we collected observational data for 2003 GE42, a Mars-crossing asteroid, and attempted to improve the accuracy of future predictions by submitting our data to the Minor Planet Center. We performed astrometry on images from three separate remote observations to determine the asteroid’s right ascension and declination. In addition, we computed the asteroid’s approximate magnitude using three separate aperture photometry methods. Finally, we used the Method of Gauss to determine the position and velocity vectors of our asteroid, which then allowed us to compute 2003 GE42’s six orbital elements (semimajor axis ($`a`$), eccentricity ($`e`$), inclination ($`i`$), longitude of ascending node ($`\Omega`$) , argument of perihelion ($`\omega`$), and mean anomaly ($`M`$)). Overall, our team’s data agrees with the values provided by Jet Propulsion Laboratory (JPL) Horizons, indicating the precision of the current data from JPL Horizons. We also created a visualization of 2003 GE42’s orbit, as well as an implementation of the Method of Laplace.
 
 ## Introduction
 
 ### Overview
 
-In 1994, the world watched in awe as the asteroid Shoemaker-Levy broke up and impacted Jupiter’s surface at a speed greater than 200,000 km/h. Upon initial impact, telescopes detected a giant fireball - one that burned at almost 24,000$C^{\circ}$, and rose nearly 3,000 km into the air. It was the first direct observation of a collision between an asteroid and a major planet. Had Shoemaker-Levy 9 - an asteroid with a diameter of only 1.1 km - hit the Earth instead, it would almost certainly have wiped out all known civilization.
+In 1994, the world watched in awe as the asteroid Shoemaker-Levy broke up and impacted Jupiter’s surface at a speed greater than 200,000 km/h. Upon initial impact, telescopes detected a giant fireball - one that burned at almost 24,000$`C^{\circ}`$, and rose nearly 3,000 km into the air. It was the first direct observation of a collision between an asteroid and a major planet. Had Shoemaker-Levy 9 - an asteroid with a diameter of only 1.1 km - hit the Earth instead, it would almost certainly have wiped out all known civilization.
 
 Earth is constantly bombarded by small fragments of space debris. In fact, a shooting star, or meteor, is caused by the heating and burning of small space rocks which enter Earth’s atmosphere. However, special attention is often given to the largest forms of debris - asteroids and comets. While comets are mostly composed of ice and dust, asteroids are primarily made up of metals and rocky material. Generally, asteroids are also much larger and much more numerous than comets.
 
@@ -30,23 +48,23 @@ Search campaigns are a fantastic way for NASA and other organizations to gather 
 
 The asteroid which we observed during the Summer Science Program (SSP) in Astrophysics 2020, formally designated as 2003 GE42 (149537), is a Mars-crosser. Its aphelion is at about 3.6236 AU and its perihelion is at about 1.6481 AU. A Mars-crosser is defined to have an aphelion of more than 1.523 AU and a perihelion of less than 1.665 AU or an aphelion of more than 1.523 AU and a perihelion of less than 1.381 AU. This makes it unlikely that 2003 GE42 will pose a direct threat to Earth, but it may one day collide with Mars or change its passage significantly under the influence of Mars instead.
 
-In this project, we determined the six orbital elements of 2003 GE42: semimajor axis $a$, eccentricity $e$, inclination $i$, longitude of ascending node $\omega$, argument of perihelion $\Omega$, and mean anomaly $M$, which are described in more details in the next section.
+In this project, we determined the six orbital elements of 2003 GE42: semimajor axis $`a`$, eccentricity $`e`$, inclination $`i`$, longitude of ascending node $`\omega`$, argument of perihelion $`\Omega`$, and mean anomaly $`M`$, which are described in more details in the next section.
 
 ### The Six Orbital Elements
 
 The six orbital elements that we use to determine the orbit of an asteroid are as the following:
 
-1.  **Semimajor Axis $a$** - It is well-known that celestial objects have elliptical orbits around the Sun, with the sun at one foci of the ellipse. The semimajor axis $a$ is the average of the asteroid’s distance from the sun at its perigee and apogee.
+1.  **Semimajor Axis $`a`$** - It is well-known that celestial objects have elliptical orbits around the Sun, with the sun at one foci of the ellipse. The semimajor axis $`a`$ is the average of the asteroid’s distance from the sun at its perigee and apogee.
 
-2.  **Eccentricity $e$** - The eccentricity of the orbital ellipse is a numerical measure of how "squished" the elliptical orbit is. A perfectly circular orbit has $e=0$, an ellipse has $0 < e < 1$, a parabola has $e = 1$, and a hyperbola has $e > 1$. A larger eccentricity implies a larger ratio between the distance to the aphelion and the distance to the perihelion of the asteroid. For the Orbital Determination, we will be working with an elliptical orbit. In this case, $e=\frac{c}{a}$, where $c$ is the distance from the center of the orbital ellipse of the asteroid to the Sun, and $a$ is the semimajor axis.
+2.  **Eccentricity $`e`$** - The eccentricity of the orbital ellipse is a numerical measure of how "squished" the elliptical orbit is. A perfectly circular orbit has $`e=0`$, an ellipse has $`0 < e < 1`$, a parabola has $`e = 1`$, and a hyperbola has $`e > 1`$. A larger eccentricity implies a larger ratio between the distance to the aphelion and the distance to the perihelion of the asteroid. For the Orbital Determination, we will be working with an elliptical orbit. In this case, $`e=\frac{c}{a}`$, where $`c`$ is the distance from the center of the orbital ellipse of the asteroid to the Sun, and $`a`$ is the semimajor axis.
 
-3.  **Inclination $i$** - The orbital ellipse of the asteroid and the orbital ellipse of the Earth’s revolution lie on two planes, with the latter being known as the ecliptic plane. The inclination $i$ is the angle between these two planes. The value of $i$ ranges from $0^\circ$ to $180^\circ$, where angles from $0^\circ$ to $90^\circ$ indicate West-to-East motion, while angles from $90^\circ$ to $180^\circ$ indicate retrograde motion (i.e. East-to-West).
+3.  **Inclination $`i`$** - The orbital ellipse of the asteroid and the orbital ellipse of the Earth’s revolution lie on two planes, with the latter being known as the ecliptic plane. The inclination $`i`$ is the angle between these two planes. The value of $`i`$ ranges from $`0^\circ`$ to $`180^\circ`$, where angles from $`0^\circ`$ to $`90^\circ`$ indicate West-to-East motion, while angles from $`90^\circ`$ to $`180^\circ`$ indicate retrograde motion (i.e. East-to-West).
 
-4.  **Longitude of Ascending Node $\Omega$** - If $i \neq 0$, then there are two points where the orbit of the ellipse intersects the ecliptic plane. At the ascending node, the asteroid changes from being below the ecliptic to being above the ecliptic (where the "top" section of the plane is the one which contains Polaris). The longitude of ascending node is the right ascension of this point. (Another way of thinking about the Longitude of Ascending Node is the angle between the vernal equinox and the line of nodes.)
+4.  **Longitude of Ascending Node $`\Omega`$** - If $`i \neq 0`$, then there are two points where the orbit of the ellipse intersects the ecliptic plane. At the ascending node, the asteroid changes from being below the ecliptic to being above the ecliptic (where the "top" section of the plane is the one which contains Polaris). The longitude of ascending node is the right ascension of this point. (Another way of thinking about the Longitude of Ascending Node is the angle between the vernal equinox and the line of nodes.)
 
-5.  **Argument of Perihelion $\omega$** - The angle of the argument of perihelion is measured from the ascending node to the position of the asteroid when it is at perihelion, with the center of the angle between these two points being the location of the sun. This angle ranges between $0^\circ$ and $180^\circ$.
+5.  **Argument of Perihelion $`\omega`$** - The angle of the argument of perihelion is measured from the ascending node to the position of the asteroid when it is at perihelion, with the center of the angle between these two points being the location of the sun. This angle ranges between $`0^\circ`$ and $`180^\circ`$.
 
-6.  **Mean Anomaly $M$** - This is the only orbital element which changes over time. True Anomaly at a specific time $t$ (or $\tau$) is the angle $v$ between the current position of the asteroid and the position of the asteroid at perihelion. Since this angle only ever goes counterclockwise, it ranges from $0^\circ$ to $360^\circ$.
+6.  **Mean Anomaly $`M`$** - This is the only orbital element which changes over time. True Anomaly at a specific time $`t`$ (or $`\tau`$) is the angle $`v`$ between the current position of the asteroid and the position of the asteroid at perihelion. Since this angle only ever goes counterclockwise, it ranges from $`0^\circ`$ to $`360^\circ`$.
 
 ## Observations and Image Processing
 
@@ -77,9 +95,9 @@ The Observing t is the time of the middle observation. Network FoSSP stands for 
 
 Due to the effects of the Earth’s atmosphere and the general limitations of the telescopes and CCDs that are used to observe asteroids, most raw CCD images have noise. There are three main sources of noise: dark current, reading noise, and defects within the CCDs themselves (such as hot pixels and vignetting patterns). To counteract these effects, three frames, known as bias, dark and flat frames, are taken before and during an observing session. After observation, the counts from the three frames are subtracted off of the raw data, from which we got the reduced images.
 
-The bias frames, also known as offset frames, serves to correct the errors within the pixels of the CCD itself. Due to manufacturing defects, most CCDs and cameras contain patterns, or bands, which often leave imprints on raw images as well. To counteract this phenomenon, bias frames are taken with zero exposure time (or the shortest exposure time the camera can take, such as $\frac{1}{8000}$ seconds or $\frac{1}{4000}$ seconds) and with the camera shutter closed. The short exposure time limits the effects of other noise sources, such as read noise or dark current. Additionally, keeping the shutter closed allows the camera to take an image that only displays the imperfections that are inherent within each pixel.
+The bias frames, also known as offset frames, serves to correct the errors within the pixels of the CCD itself. Due to manufacturing defects, most CCDs and cameras contain patterns, or bands, which often leave imprints on raw images as well. To counteract this phenomenon, bias frames are taken with zero exposure time (or the shortest exposure time the camera can take, such as $`\frac{1}{8000}`$ seconds or $`\frac{1}{4000}`$ seconds) and with the camera shutter closed. The short exposure time limits the effects of other noise sources, such as read noise or dark current. Additionally, keeping the shutter closed allows the camera to take an image that only displays the imperfections that are inherent within each pixel.
 
-Next, due to defects within the grid structure of CCD pixels, a small amount of electric current flows through the CCD even when no photons are being detected by it. This noise is known as “dark” current. Dark current is approximately proportional to time when the CCD is at a constant temperature, and is generally positively correlated with increasing temperature. To remove dark current from raw images, we use dark frames. Dark frames are created with longer exposure times - which, in our observation, typically range from 1 to 3 minutes. As the dark current varies depending on the temperature of the CCD, dark frames are usually taken when the CCD temperature matches the observing temperature (typically around $-20 C^{\circ}$).
+Next, due to defects within the grid structure of CCD pixels, a small amount of electric current flows through the CCD even when no photons are being detected by it. This noise is known as “dark” current. Dark current is approximately proportional to time when the CCD is at a constant temperature, and is generally positively correlated with increasing temperature. To remove dark current from raw images, we use dark frames. Dark frames are created with longer exposure times - which, in our observation, typically range from 1 to 3 minutes. As the dark current varies depending on the temperature of the CCD, dark frames are usually taken when the CCD temperature matches the observing temperature (typically around $`-20 C^{\circ}`$).
 
 Finally, CCDs have a tendency towards vignetting, meaning the pixels near the edges of the device are darker than center pixels. Additional external problems include uneven illumination caused by dust particles and atmospheric variations. Flat frames fix these issues by boosting the values of pixels which are naturally dimmer in raw data. They are generally taken right before the observation, just before nautical twilight. Unlike dark frames, they are not temperature-dependent.
 
@@ -93,22 +111,22 @@ AstroImageJ allows us to align the images with "Align stack using World Coordina
 
 However, to confirm that a moving point on our aligned images is in fact our asteroid and not a comet or a satellite, we have to perform several more checks. Since 2003 GE42 is an asteroid with magnitude around 16, the point representing it should be relatively dim (on the order of 8000 counts at the peak after reduction). If it was bright, it could have been either a comet, a solar flare, or cosmic rays.
 
-Furthermore, on at at least one occasion, there appears to be several moving spots on our reduced images. This phenomenon occurs because the spots were errors fixed on the CCD screen itself. Hence, while the screen moved to keep the stars static, the errors appear to move in a straight line. Other complications during the aforementioned observation include a large number of hot pixels, a high moon-illumination ratio, and a partial overlapping between the asteroid and a nearby star. (Generally, spotting more than one asteroid in a single image sequence is extremely unlikely, as the distance between most asteroids is large. Even in the asteroid belt, asteroids are very far apart from each other. The total mass of the asteroid belt is estimated to be at only 3$\%$ of the mass of the Moon, in which Ceres accounted for 30$\%$ of the total mass, and, as a result, the average distance between two asteroids is about 966,000 kilometers, which is about 2.5 times the distance between the earth and the moon. Thus, missions sending telescopes or detectors beyond the asteroid belt are practical, as the probability of colliding with one is quite low.
+Furthermore, on at at least one occasion, there appears to be several moving spots on our reduced images. This phenomenon occurs because the spots were errors fixed on the CCD screen itself. Hence, while the screen moved to keep the stars static, the errors appear to move in a straight line. Other complications during the aforementioned observation include a large number of hot pixels, a high moon-illumination ratio, and a partial overlapping between the asteroid and a nearby star. (Generally, spotting more than one asteroid in a single image sequence is extremely unlikely, as the distance between most asteroids is large. Even in the asteroid belt, asteroids are very far apart from each other. The total mass of the asteroid belt is estimated to be at only 3$`\%`$ of the mass of the Moon, in which Ceres accounted for 30$`\%`$ of the total mass, and, as a result, the average distance between two asteroids is about 966,000 kilometers, which is about 2.5 times the distance between the earth and the moon. Thus, missions sending telescopes or detectors beyond the asteroid belt are practical, as the probability of colliding with one is quite low.
 
 ### Right Ascension, Declination, and Magnitude
 
 Once we locate the asteroid, its right ascension, declination, and magnitude can be determined from the images collected during our observations. The time at which each picture was taken can be found in its ".fits" file header. However, the exact time we report to the Minor Planet Center is the DATE-OBS value (given as part of the .fits header) plus half of the exposure time of our middle observation.
 
-To find the right ascension and declination of the asteroid, we continue to employ AstroImageJ. Using the plate solving feature, we get the right ascension and declination beyond the physical positon of the image from nova.astrometry.net. To ensure the asteroid, stars, and the dark sky background can fit into the aperture, inner annulus, and outer annulus, we adjust the aperture setting. Then we select the centroid of the asteroid, as well as about 10 stars within $3$ arcminutes of the asteroid to use as references, since not all selected reference star have radius magnitude in USNO UCAC4 or UCAC5 catalogue. To improve the accuracy of our magnitude calculations, we avoided selecting fully saturated stars, as well as stars with close companions.
+To find the right ascension and declination of the asteroid, we continue to employ AstroImageJ. Using the plate solving feature, we get the right ascension and declination beyond the physical positon of the image from nova.astrometry.net. To ensure the asteroid, stars, and the dark sky background can fit into the aperture, inner annulus, and outer annulus, we adjust the aperture setting. Then we select the centroid of the asteroid, as well as about 10 stars within $`3`$ arcminutes of the asteroid to use as references, since not all selected reference star have radius magnitude in USNO UCAC4 or UCAC5 catalogue. To improve the accuracy of our magnitude calculations, we avoided selecting fully saturated stars, as well as stars with close companions.
 
-For each of these stars, we found and recorded the corresponding source-sky counts of the asteroids and stars in the measurement table of AstroImageJ. The magnitude of the asteroid $m_1$ could then be determined with the equation 
+For each of these stars, we found and recorded the corresponding source-sky counts of the asteroids and stars in the measurement table of AstroImageJ. The magnitude of the asteroid $`m_1`$ could then be determined with the equation 
 
-$$
+```math
 m_1 = m_2 -2.5\log_{10} \frac{F_1}{F_2}
 \tag{1}
-$$
+```
 
- where $m_2$ is the reported magnitude of the star from UCAC4 or UCAC5, $F_1$ is the count value of the asteroid, and $F_2$ is the count value of the star. After repeating this calculation using each of the reference stars separately, we took the average of all of the $m_1$ outputs to determine a more accurate value for the magnitude of the asteroid.
+ where $`m_2`$ is the reported magnitude of the star from UCAC4 or UCAC5, $`F_1`$ is the count value of the asteroid, and $`F_2`$ is the count value of the star. After repeating this calculation using each of the reference stars separately, we took the average of all of the $`m_1`$ outputs to determine a more accurate value for the magnitude of the asteroid.
 
 #### Data from the Image Reductions for the Observations
 
@@ -116,10 +134,10 @@ $$
 
 |     |  Date  | Image Number |  Detection   |            Other            |
 |:----|:------:|:------------:|:------------:|:---------------------------:|
-| 1   | Jun28  |      0       | $\backslash$ |          Cancelled          |
+| 1   | Jun28  |      0       | $`\backslash`$ |          Cancelled          |
 | 2   |  Jul2  |      6       |   Detected   |                             |
 | 3   | Jul3\* |      9       |   Detected   | Asteroid overlaps with star |
-| 4   |  Jul6  |      0       | $\backslash$ |           Cloudy            |
+| 4   |  Jul6  |      0       | $`\backslash`$ |           Cloudy            |
 | 5   | Jul10  |      9       |   Detected   |                             |
 | 6   | Jul14  |      9       |   Detected   | Asteroid overlaps with star |
 | 7   | Jul18  |      6       |   Detected   |         Poor focus          |
@@ -148,9 +166,9 @@ Observation Time, Right Ascension, Declination, and Magnitude
 
 ### Least Squares Plate Reduction
 
-The Least Squres Plate Reduction (LSPR) code is useful for finding the right ascension $\alpha$ and declination $\delta$ coordinates for an object given its centroid, along with the centroid, right ascension and declination of other reference bodies. Using matrix multiplication, we can determine the six plate constants through least-squares operations in order to calculate the best linear model for our data. The uncertainty in the positioning of our unknown object can be determined from the right ascension, declination, plate constants and x and y coordinates. Since we want the most accurate approximation, we can perform a first derivative test for every plate constant and set each equal to zero. This ends up giving us 6 equations, and 6 unknowns. Using these relationships, we can combine them to create 2 new matrix equations which will return the plate constants needed to determine either the right ascension or the declination for our unknown object.
+The Least Squres Plate Reduction (LSPR) code is useful for finding the right ascension $`\alpha`$ and declination $`\delta`$ coordinates for an object given its centroid, along with the centroid, right ascension and declination of other reference bodies. Using matrix multiplication, we can determine the six plate constants through least-squares operations in order to calculate the best linear model for our data. The uncertainty in the positioning of our unknown object can be determined from the right ascension, declination, plate constants and x and y coordinates. Since we want the most accurate approximation, we can perform a first derivative test for every plate constant and set each equal to zero. This ends up giving us 6 equations, and 6 unknowns. Using these relationships, we can combine them to create 2 new matrix equations which will return the plate constants needed to determine either the right ascension or the declination for our unknown object.
 
-$$
+```math
 \begin{bmatrix}
 b_{1} \\
 a_{11} \\
@@ -167,9 +185,9 @@ N & \Sigma x_{i} & \Sigma y_{i} \\
 \Sigma \alpha_{i} y_{i} \\
 \end{bmatrix}
 \tag{2}
-$$
+```
 
-$$
+```math
 \begin{bmatrix}
 b_{2} \\
 a_{21} \\
@@ -186,37 +204,37 @@ N & \Sigma x_{i} & \Sigma y_{i} \\
 \Sigma \delta_{i} y_{i} \\
 \end{bmatrix}
 \tag{3}
-$$
+```
 
 With the plate constants from the two above equations, we can determine the right ascension and declination using the equations below:
 
-$$
+```math
 \alpha = b_1 + a_{11} x + a_{12} y
 \tag{4}
-$$
+```
 
-$$
+```math
 \delta = b_2 + a_{21} x + a_{22} y
 \tag{5}
-$$
+```
 
 ## Orbit Determination
 
 ### Method of Gauss
 
-The Method of Gauss is an iterative process that uses the right ascension and declination of an asteroid at three separate observations, and outputs its six orbital elements. For each observation, the Method of Gauss requires the exact time of observation, the right ascension, the declination, and the Earth-Sun vector $\vec{R}$.
+The Method of Gauss is an iterative process that uses the right ascension and declination of an asteroid at three separate observations, and outputs its six orbital elements. For each observation, the Method of Gauss requires the exact time of observation, the right ascension, the declination, and the Earth-Sun vector $`\vec{R}`$.
 
-Using this information, we can then determine a value for the second-order $f$ and $g$ series, where $f$ and $g$ are "weights" that allow $\vec{r_2}$ to be expressed as a linear combination of the vectors $\vec{r_1}$ and $\vec{r_3}$.
+Using this information, we can then determine a value for the second-order $`f`$ and $`g`$ series, where $`f`$ and $`g`$ are "weights" that allow $`\vec{r_2}`$ to be expressed as a linear combination of the vectors $`\vec{r_1}`$ and $`\vec{r_3}`$.
 
-Afterwards, the $f$ and $g$ values, along with the Scalar Equations of Range, are used to derive approximations for $\rho$ at the three times of observation. These are then plugged into the formula $\rho\hat{\rho}-\vec{R} = \vec{r}$ to return $\vec{r}$. The improved approximations are used as inputs into the $f$ and $g$ functions to return better approximations for $f$ and $g$. After sufficient iterations, the values of $r_2$ and $\dot{r_2}$ stabilize; combined with the vectors $\vec{r_2}$ and $\dot\vec{r_2}$, we can obtain $\vec{r_2}$ and $\dot{\vec{r_2}}$. After obtaining three observations of our asteroid, we created a working Method of Gauss code in Python to return the $\vec{r_2}$ and $\dot{\vec{r_2}}$ vectors.
+Afterwards, the $`f`$ and $`g`$ values, along with the Scalar Equations of Range, are used to derive approximations for $`\rho`$ at the three times of observation. These are then plugged into the formula $`\rho\hat{\rho}-\vec{R} = \vec{r}`$ to return $`\vec{r}`$. The improved approximations are used as inputs into the $`f`$ and $`g`$ functions to return better approximations for $`f`$ and $`g`$. After sufficient iterations, the values of $`r_2`$ and $`\dot{r_2}`$ stabilize; combined with the vectors $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$, we can obtain $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$. After obtaining three observations of our asteroid, we created a working Method of Gauss code in Python to return the $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$ vectors.
 
-Once we obtained $r_2$ and $\dot{r_2}$, we determined the orbital elements using the formulas in section 8.3.
+Once we obtained $`r_2`$ and $`\dot{r_2}`$, we determined the orbital elements using the formulas in section 8.3.
 
 The appendix provides a much more thorough derivation all the elements necessary to perform the Method of Gauss.
 
 ### Error estimation - Monte Carlo Simulations
 
-Instead of running error propagation through the Method of Gauss, we ran Monte-Carlo simulations to determine the approximate uncertainties in our orbital elements. To do this, we repeatedly tweaked the RA and DEC values that we used to run the Orbital Determination code, and tracked the deviations that those tweaks caused in the final determinations of semimajor axis $a$, eccentricity $e$, inclination $i$, longitude of ascending node $\Omega$, argument of perihelion $\omega$, and mean anomaly $M$. The standard deviations of the tweaked orbital elements were calculated, giving us an estimate for the uncertainty of our orbital elements.
+Instead of running error propagation through the Method of Gauss, we ran Monte-Carlo simulations to determine the approximate uncertainties in our orbital elements. To do this, we repeatedly tweaked the RA and DEC values that we used to run the Orbital Determination code, and tracked the deviations that those tweaks caused in the final determinations of semimajor axis $`a`$, eccentricity $`e`$, inclination $`i`$, longitude of ascending node $`\Omega`$, argument of perihelion $`\omega`$, and mean anomaly $`M`$. The standard deviations of the tweaked orbital elements were calculated, giving us an estimate for the uncertainty of our orbital elements.
 
 The Monte Carlo simulations were especially difficult for us, as our test results showed that the outputs of the Method of Gauss varied drastically, even for small tweaks to the RA and DEC of each observation. On certain occasions, minor tweaks to the initial RA and DEC values would even cause the Method of Gauss program to fail. This may be due to the fact that 2003 GE42 had a high velocity at the time of observation, which could have decreased the accuracy of the observations themselves.
 
@@ -232,12 +250,12 @@ After obtaining data from three separate observations, we obtained approximate v
 
 |  | Cole B. | Michelle D. | Anshul G. |
 |:---|:---|:---|:---|
-| Semimajor Axis (AU) | 2.609 $\pm$ 0.0443 | 2.609 $\pm$ 0.0443 | 2.614 $\pm$ 0.0443 |
-| Eccentricity | 0.3714 $\pm$ 0.0047 | 0.3715 $\pm$ 0.0047 | 0.3718 $\pm$ 0.0047 |
-| Inclination (DEG) | 27.70 $\pm$ 0.444 | 27.70 $\pm$ 0.444 | 27.74 $\pm$ 0.444 |
-| Longitude of Ascending Node (DEG) | 165.65 $\pm$ 0.609 | 165.65 $\pm$ 0.609 | 165.65 $\pm$ 0.609 |
-| Argument of Perihelion (DEG) | 101.5 $\pm$ 2.183 | 101.5 $\pm$ 2.183 | 101.7 $\pm$ 2.183 |
-| Mean Anomaly (DEG) | 11.46 $\pm$ 0.981 | 11.45 $\pm$ 0.981 | 11.37 $\pm$ 0.981 |
+| Semimajor Axis (AU) | 2.609 $`\pm`$ 0.0443 | 2.609 $`\pm`$ 0.0443 | 2.614 $`\pm`$ 0.0443 |
+| Eccentricity | 0.3714 $`\pm`$ 0.0047 | 0.3715 $`\pm`$ 0.0047 | 0.3718 $`\pm`$ 0.0047 |
+| Inclination (DEG) | 27.70 $`\pm`$ 0.444 | 27.70 $`\pm`$ 0.444 | 27.74 $`\pm`$ 0.444 |
+| Longitude of Ascending Node (DEG) | 165.65 $`\pm`$ 0.609 | 165.65 $`\pm`$ 0.609 | 165.65 $`\pm`$ 0.609 |
+| Argument of Perihelion (DEG) | 101.5 $`\pm`$ 2.183 | 101.5 $`\pm`$ 2.183 | 101.7 $`\pm`$ 2.183 |
+| Mean Anomaly (DEG) | 11.46 $`\pm`$ 0.981 | 11.45 $`\pm`$ 0.981 | 11.37 $`\pm`$ 0.981 |
 
 2003GE42 Orbital Elements
 
@@ -320,22 +338,22 @@ The orbital elements returned from JPL Horizons are displayed below:
 
 |                                       |        |                     |
 |:--------------------------------------|:-------|:--------------------|
-| Semimajor Axis (AU)                   | 2.636  | 2.609 $\pm$ 0.0443  |
-| Eccentricity                          | 0.3747 | 0.3718 $\pm$ 0.0047 |
-| Inclination (DEG)                     | 27.27  | 27.74 $\pm$ 0.444   |
-| Longitude of the Ascending Node (DEG) | 165.68 | 165.65 $\pm$ 0.609  |
-| Argument of Perihelion (DEG)          | 101.2  | 101.7 $\pm$ 2.183   |
-| Mean Anomaly (DEG)                    | 11.41  | 11.37 $\pm$ 0.981   |
+| Semimajor Axis (AU)                   | 2.636  | 2.609 $`\pm`$ 0.0443  |
+| Eccentricity                          | 0.3747 | 0.3718 $`\pm`$ 0.0047 |
+| Inclination (DEG)                     | 27.27  | 27.74 $`\pm`$ 0.444   |
+| Longitude of the Ascending Node (DEG) | 165.68 | 165.65 $`\pm`$ 0.609  |
+| Argument of Perihelion (DEG)          | 101.2  | 101.7 $`\pm`$ 2.183   |
+| Mean Anomaly (DEG)                    | 11.41  | 11.37 $`\pm`$ 0.981   |
 
 2003GE42 Orbital Elements on July 18 (JPL/Observed)
 
 </div>
 
-Most of our data differed from the expected JPL Horizons values by less than $1$ percent. Most of the elements also fell within the bounds of error determined in the Monte Carlo simulations, so we cannot definitively improve on the orbital elements provided by JPL. However, the minor changes to 2003 GE42’s orbital elements can be explained due to several reasons, which are listed as follows:
+Most of our data differed from the expected JPL Horizons values by less than $`1`$ percent. Most of the elements also fell within the bounds of error determined in the Monte Carlo simulations, so we cannot definitively improve on the orbital elements provided by JPL. However, the minor changes to 2003 GE42’s orbital elements can be explained due to several reasons, which are listed as follows:
 
 - Although weak, the gravitational pull of various bodies over time causes the asteroid’s orbit to change. The JPL Horizons values were extrapolated from an observation made at 04:00 UTC, April 25, 2020. In this time, the asteroid’s orbit may have been measurably perturbed by Mars’ orbit.
 
-- Our Method of Gauss calculations are ultimately approximations. This is because we used the Newton-Raphson method to estimate the roots of the Scalar Equation of Lagrange to $12$ decimal places. Since the roots were not exact, it is possible that our Method of Gauss code built up errors over time. Floating point errors may have also built up through the math operations in the code.
+- Our Method of Gauss calculations are ultimately approximations. This is because we used the Newton-Raphson method to estimate the roots of the Scalar Equation of Lagrange to $`12`$ decimal places. Since the roots were not exact, it is possible that our Method of Gauss code built up errors over time. Floating point errors may have also built up through the math operations in the code.
 
 - The Yarkovsky effect may have also played a role in tweaking the asteroid’s orbit over time. The momentum of the photons from the sun that hit the asteroid over time may have applied a force large enough to slightly change the asteroid’s orbit in the five years since JPL Horizons’ last reported observation (Nancy Neal-Jones and Daniel Stolte 2012).
 
@@ -345,7 +363,7 @@ Most of our data differed from the expected JPL Horizons values by less than $1$
 
 ### Orbital Visualization
 
-To visualize our asteroid, a Python program which took the six orbital elements of an object revolving around the Sun as input and returned a working visualization of the object’s $3$-dimensional orbit was coded. We used it to visualize the orbits of all the planets in the inner solar system, the orbit of 2003 GE42, and the orbits of Halley’s Comet and Comet NEOWISE as well.
+To visualize our asteroid, a Python program which took the six orbital elements of an object revolving around the Sun as input and returned a working visualization of the object’s $`3`$-dimensional orbit was coded. We used it to visualize the orbits of all the planets in the inner solar system, the orbit of 2003 GE42, and the orbits of Halley’s Comet and Comet NEOWISE as well.
 
 Here are some v-Python visualizations, with captions indicating which objects are visualized.
 
@@ -361,7 +379,7 @@ Fig 2: Different perspective of Fig. 1
 
 The Method of Laplace is a simpler method for determining the orbital elements of an asteroid. It can work with orbits of all types (elliptical, circular, and hyperbolic), and with any number of observations. It does, however, give less accurate values initially, and is typically refined with differential corrections (Branham 2003).
 
-Although the Method of Laplace works well for low-eccentricity orbits, it fails on Near-Earth asteroids, especially because they have small $\rho$. After running our observations through the Method of Laplace, and the results were:
+Although the Method of Laplace works well for low-eccentricity orbits, it fails on Near-Earth asteroids, especially because they have small $`\rho`$. After running our observations through the Method of Laplace, and the results were:
 
 <div>
 
@@ -377,7 +395,7 @@ Although the Method of Laplace works well for low-eccentricity orbits, it fails 
 
 </div>
 
-When tested on a separate test case, the Method of Laplace did converge to the correct approximate values. However, because 2003 GE42 is very fast and has a small $\rho$ value, it does not produce results that are comparable to those of the Method of Gauss.
+When tested on a separate test case, the Method of Laplace did converge to the correct approximate values. However, because 2003 GE42 is very fast and has a small $`\rho`$ value, it does not produce results that are comparable to those of the Method of Gauss.
 
 ## Reflection
 
@@ -413,47 +431,47 @@ In this section, we show rigorous derivations of the formulas used in the Method
 
 #### Orbital Elements
 
-The image reductions provide three values of right ascension, declination, and magnitude for the asteroid, at three separate times. The goal of the Orbital Determination is to take the raw data from the observations and calculate the six orbital elements of the asteroid. To determine the orbital elements, we primarily rely on the Method of Gauss, which takes three separate observations as inputs and outputs the $\vec{r}$ and $\dot{\vec{r}}$ vectors for the middle observation. These vectors can then be plugged into an ephemeris generator to return the six orbital elements semimajor axis $a$, eccentricity $e$, angle of inclination $i$, longitude of ascending node $\Omega$, argument of perihelion $\omega$, and mean anomaly $M$. The following table summarizes the range of possible values for each orbital element.
+The image reductions provide three values of right ascension, declination, and magnitude for the asteroid, at three separate times. The goal of the Orbital Determination is to take the raw data from the observations and calculate the six orbital elements of the asteroid. To determine the orbital elements, we primarily rely on the Method of Gauss, which takes three separate observations as inputs and outputs the $`\vec{r}`$ and $`\dot{\vec{r}}`$ vectors for the middle observation. These vectors can then be plugged into an ephemeris generator to return the six orbital elements semimajor axis $`a`$, eccentricity $`e`$, angle of inclination $`i`$, longitude of ascending node $`\Omega`$, argument of perihelion $`\omega`$, and mean anomaly $`M`$. The following table summarizes the range of possible values for each orbital element.
 
 <div id="table3">
 
 | Orbital elements                     |             range              |
 |:-------------------------------------|:------------------------------:|
-| Semimajor axis $a$                   |              N.A               |
-| Eccentricity $e$                     |       (0, 1) for ellipse       |
-| Inclination $i$                      | \[$0^{\circ}$, $180^{\circ}$\] |
-| Longitude of ascending node $\Omega$ | \[$0^{\circ}$, $180^{\circ}$\] |
-| Argument of perihelion $\omega$      | \[$0^{\circ}$, $360^{\circ}$\] |
-| Mean anomaly $M$                     | \[$0^{\circ}$, $360^{\circ}$\] |
+| Semimajor axis $`a`$                   |              N.A               |
+| Eccentricity $`e`$                     |       (0, 1) for ellipse       |
+| Inclination $`i`$                      | \[$`0^{\circ}`$, $`180^{\circ}`$\] |
+| Longitude of ascending node $`\Omega`$ | \[$`0^{\circ}`$, $`180^{\circ}`$\] |
+| Argument of perihelion $`\omega`$      | \[$`0^{\circ}`$, $`360^{\circ}`$\] |
+| Mean anomaly $`M`$                     | \[$`0^{\circ}`$, $`360^{\circ}`$\] |
 
 The Orbital Elements and Their Range
 
 </div>
 
-#### Units and the Constant $k$
+#### Units and the Constant $`k`$
 
 To facilitate our calculations, we start with some variable transformations. The standard equation of motion is 
 
-$$
+```math
 \frac{\mathrm{d}^2 \vec{r}}{\mathrm{d}t^2} = -\mu \frac{\vec{r}}{r^3} \;\;\;\;\;\; \mu = G(M_{\bigodot} + m_2)
 \tag{6}
-$$
+```
 
- where $M_{\bigodot}$ is the mass of the Sun and $m_2$ is the mass of the asteroid. Since the asteroid’s mass $m_2$ is negligible, we can adopt the constant $k = \sqrt{GM_{\bigodot}}$ and assume that $k^2 = \mu$. The value $k = 0.01720209895$ has been determined to a high degree of accuracy. In fact, it is known to a greater degree of accuracy than either of $G$ or $M_{\bigodot}$, so calculating $k$ from the formula $k = \sqrt{GM_{\bigodot}}$ is unnecessary.
+ where $`M_{\bigodot}`$ is the mass of the Sun and $`m_2`$ is the mass of the asteroid. Since the asteroid’s mass $`m_2`$ is negligible, we can adopt the constant $`k = \sqrt{GM_{\bigodot}}`$ and assume that $`k^2 = \mu`$. The value $`k = 0.01720209895`$ has been determined to a high degree of accuracy. In fact, it is known to a greater degree of accuracy than either of $`G`$ or $`M_{\bigodot}`$, so calculating $`k`$ from the formula $`k = \sqrt{GM_{\bigodot}}`$ is unnecessary.
 
-We now attempt to eliminate $\mu$ from the standard equation of motion by adopting a new unit of time $\tau$, also known as Gaussian days. If we define $t = k\tau$, we get that 
+We now attempt to eliminate $`\mu`$ from the standard equation of motion by adopting a new unit of time $`\tau`$, also known as Gaussian days. If we define $`t = k\tau`$, we get that 
 
-$$
+```math
 \mathrm{d}\tau^2 = k^2\mathrm{d}t^2.
 \tag{7}
-$$
+```
 
  Thus, the standard equation of motion simplifies to 
 
-$$
+```math
 \frac{\mathrm{d}^2 \vec{r}}{\mathrm{d}\tau^2} = -\frac{\vec{r}}{r^3}
 \tag{8}
-$$
+```
 
  due to a coordinate transformation.
 
@@ -461,17 +479,17 @@ $$
 
 The Newton-Raphson Method is an iterative process that finds the zeroes of any polynomial. The basic idea can be encapsulated in three steps:
 
-1.  Pick a function $f(x)$ and a starting point $x_0$. The starting point should be relatively close to the actual root.
+1.  Pick a function $`f(x)`$ and a starting point $`x_0`$. The starting point should be relatively close to the actual root.
 
-2.  Define a sequence $x_n$ given by the recursive relation 
+2.  Define a sequence $`x_n`$ given by the recursive relation 
 
-$$
+```math
 x_{n+1} = x_n-\frac{f(x_n)}{f'(x_n)}
-$$
+```
 
-3.  Repeat step $2$ until $|x_{n+1}-x_n|$ is less than some predetermined tolerance limit.
+3.  Repeat step $`2`$ until $`|x_{n+1}-x_n|`$ is less than some predetermined tolerance limit.
 
-We use the Newton-Raphson method in order to determine $\Delta E$ as part of the Method of Gauss. We also use it in the process of implementing the Scalar Equations of Lagrange to obtain initial values of $r_{2}$ and $\rho_{2}$.
+We use the Newton-Raphson method in order to determine $`\Delta E`$ as part of the Method of Gauss. We also use it in the process of implementing the Scalar Equations of Lagrange to obtain initial values of $`r_{2}`$ and $`\rho_{2}`$.
 
 <a id="appendix-method-of-gauss"></a>
 
@@ -479,137 +497,137 @@ We use the Newton-Raphson method in order to determine $\Delta E$ as part of the
 
 #### Definitions and Basic Quantities
 
-For any asteroid, it is well-known that its orbital plane passes through the Sun. As a result, when we have three position vectors of the same asteroid $\vec{r_1}$, $\vec{r_2}$, and $\vec{r_3}$, we can express $r_2$ as a linear combination of $r_1$ and $r_3$: 
+For any asteroid, it is well-known that its orbital plane passes through the Sun. As a result, when we have three position vectors of the same asteroid $`\vec{r_1}`$, $`\vec{r_2}`$, and $`\vec{r_3}`$, we can express $`r_2`$ as a linear combination of $`r_1`$ and $`r_3`$: 
 
-$$
+```math
 \vec{r_2} = c_1(\vec{r_1}+c_3\vec{r_3}).
 \tag{9}
-$$
+```
 
- Because the angular momentum vector is perpendicular to the orbital plane, the velocity vectors $\dot{\vec{r_1}}$, $\dot{\vec{r_2}}$, and $\dot{\vec{r_3}}$ are perpendicular to the angular momentum vector $\vec{h}$. Thus, we can express $\vec{r_1}$ and $\vec{r_3}$ as linear combinations of $\vec{r_2}$ and $\dot{\vec{r_2}}$: 
+ Because the angular momentum vector is perpendicular to the orbital plane, the velocity vectors $`\dot{\vec{r_1}}`$, $`\dot{\vec{r_2}}`$, and $`\dot{\vec{r_3}}`$ are perpendicular to the angular momentum vector $`\vec{h}`$. Thus, we can express $`\vec{r_1}`$ and $`\vec{r_3}`$ as linear combinations of $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$: 
 
 <a id="equation-r1fg"></a>
 
-$$
+```math
 \vec{r_1} = f_1\vec{r_2}+g_1\vec{r_2}
 \tag{10}
-$$
+```
 
  
 
 <a id="equation-r3fg"></a>
 
-$$
+```math
 \vec{r_3} = f_3\vec{r_2}+g_3\vec{r_2},
 \tag{11}
-$$
+```
 
  which, when taken together, yield 
 
-$$
+```math
 \begin{aligned}
 \vec{r_2} 
 &= c_1\left(f_1\vec{r_2}+g_1\dot{\vec{r_2}}\right)+c_3\left(f_3\vec{r_2}+g_3\dot{\vec{r_2}}\right) \\
 &= \vec{r_2}\left(c_1f_1+c_3f_3\right) + \dot{\vec{r_2}}\left(c_1g_1+c_3g_3\right).
 \end{aligned}
 \tag{12}
-$$
+```
 
-Combining the same terms and equating the coefficients of $\vec{r_2}$ and $\dot{\vec{r_2}}$ in the above expression, we get: 
+Combining the same terms and equating the coefficients of $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$ in the above expression, we get: 
 
-$$
+```math
 \begin{aligned}
 c_{1}f_{1}+c_{3}f_{3} &=1 \\
 c_{1} g_{1}+c_{3} g_{3} &=0,
 \end{aligned}
 \tag{13}
-$$
+```
 
 which can be rearranged to give 
 
 <a id="equation-fgc"></a>
 
-$$
+```math
 \begin{aligned}
 c_{1} = \frac{g_{3}}{f_{1} g_{3}-g_{1} f_{3}} \\
 c_{3} = \frac{-g_{1}}{f_{1} g_{3}-g_{1} f_{3}}
 \end{aligned}
 \tag{14}
-$$
+```
 
-Now, consider the vectors $\dot{\vec{r_1}}$, $\dot{\vec{r_2}}$, $\dot{\vec{r_3}}$. Since they also all lie in the orbital plane, $\dot{\vec{r_2}}$ can be written as a linear combination of $\dot{\vec{r_1}}$ and $\dot{\vec{r_3}}$ in the following way:
+Now, consider the vectors $`\dot{\vec{r_1}}`$, $`\dot{\vec{r_2}}`$, $`\dot{\vec{r_3}}`$. Since they also all lie in the orbital plane, $`\dot{\vec{r_2}}`$ can be written as a linear combination of $`\dot{\vec{r_1}}`$ and $`\dot{\vec{r_3}}`$ in the following way:
 
 <a id="equation-fgd"></a>
 
-$$
+```math
 \begin{aligned}
 \dot{\vec{r_2}} &=d_{1} \vec{r}_{1}+d_{3} \vec{r}_{3} \\
 \text { where } d_{1} &=\frac{-f_{3}}{f_{1} g_{3}-f_{3} g_{1}} \\
 \text { and } d_{3} &=\frac{f_{1}}{f_{1} g_{3}-f_{3} g_{1}}
 \end{aligned}
 \tag{15}
-$$
+```
 
 .
 
 #### Scalar Equation of Lagrange
 
-Ultimately, the Method of Gauss requires us to iteratively apply a process until the values of $r_2$ and $\rho_2$ converge. However, if the initial values of ${r_2}$ and $\vec{\rho_2}$ are too far from the actual values, the iterations may not converge at all. The idea on the Scalar Equation of Lagrange is to estimate values for $r_2$ and $\rho_2$ ahead of time, so that our iteration does not fail.
+Ultimately, the Method of Gauss requires us to iteratively apply a process until the values of $`r_2`$ and $`\rho_2`$ converge. However, if the initial values of $`{r_2}`$ and $`\vec{\rho_2}`$ are too far from the actual values, the iterations may not converge at all. The idea on the Scalar Equation of Lagrange is to estimate values for $`r_2`$ and $`\rho_2`$ ahead of time, so that our iteration does not fail.
 
 First, we observe that 
 
-$$
+```math
 f_1g_3 - f_3g_1 = \tau - \frac{\mu{\tau}^3}{6r_2^3}
 \tag{16}
-$$
+```
 
- Making the substitutions $\tau = {\tau}_3 - {\tau}_1$, and $u_2 = \frac{\mu}{r_2^3}$ and it gives the following formulas for $c_1$ and $c_3$:\
+ Making the substitutions $`\tau = {\tau}_3 - {\tau}_1`$, and $`u_2 = \frac{\mu}{r_2^3}`$ and it gives the following formulas for $`c_1`$ and $`c_3`$:\
 
-$$
+```math
 \begin{aligned}
     c_1 &\approx \frac{\tau_3}{\tau}\left(1 + \frac{u_2}{6}\left({\tau}^2 - {\tau}_3^2\right)\right)\\
     c_3 &\approx -\frac{\tau_1}{\tau}\left(1 + \frac{u_2^2}{6}\left(\tau^2 - \tau_1^2\right)\right)
     \end{aligned}
 \tag{17}
-$$
+```
 
 To make the last two equations more manageable, we let 
 
-$$
+```math
 \begin{aligned}
     A_1 &= \frac{\tau_3}{\tau}, B_1 = \frac{A_1}{6}(\tau^2 - \tau_3^2), \\
     A_3 &= -\frac{\tau_1}{\tau}, B_3 = \frac{A_3}{6}(\tau^2 - \tau_1^2)
 \end{aligned}
 \tag{18}
-$$
+```
 
  which gives us 
 
-$$
+```math
 \begin{aligned}
     c_1 &\approx A_1 + u_2B_1 \\
     c_3 &\approx A_3 + u_2B_3
 \end{aligned}
 \tag{19}
-$$
+```
 
 Now, eq.([32](#equation-rho))gives 
 
-$$
+```math
 \rho_{2} =\frac{c_{1} D_{21}+c_{2} D_{22}+c_{3} D_{23}}{c_{2} D_{0}}
 \tag{20}
-$$
+```
 
  which simplifies to 
 
-$$
+```math
 \rho_2 = \frac{(A_1+u_2B_1)D_{21} - D_{22} + (A_3 + u_2B_3)D_{23}}{-D_{o}}
 \tag{21}
-$$
+```
 
  Next, consider the fact that 
 
-$$
+```math
 \begin{aligned}
         &\vec{r_2} = \vec{\rho_2} - \vec{R_2}\\
         \implies &\vec{r_2} \cdot \vec{r_2} =(\vec{\rho_2} - \vec{R_2}) \cdot (\vec{\rho_2} - \vec{R_2})\\
@@ -617,287 +635,287 @@ $$
         \implies &r_2^2 = \rho_2^2 + E\rho_2 + F\\
     \end{aligned}
 \tag{22}
-$$
+```
 
- where $E = -2(\hat{\rho_2} \cdot \vec{R})$ and $F = R_2^2$. At this point, we have two equations: 
+ where $`E = -2(\hat{\rho_2} \cdot \vec{R})`$ and $`F = R_2^2`$. At this point, we have two equations: 
 
-$$
+```math
 \begin{aligned}
     \rho_2 &= A + \frac{{\mu}B}{r_2^3} \\
     r_2^2 &= \rho_2^2 + E\rho_2 + F
 \end{aligned}
 \tag{23}
-$$
+```
 
- Plugging the first equation in for $\rho_2$ into the second equation and clearing denominators eventually results in an $8^{th}$ degree polynomial in $r_2$ of the form 
+ Plugging the first equation in for $`\rho_2`$ into the second equation and clearing denominators eventually results in an $`8^{th}`$ degree polynomial in $`r_2`$ of the form 
 
-$$
+```math
 r_2^8 + ar_2^6 + br_2^3 + c = 0
 \tag{24}
-$$
+```
 
-with $a = -(A^2 + AE + F)$, $b = -\mu (2AB+BE)$, and $c = -{\mu}^2B^2$. Solving this polynomial equation using either the Newton-Raphson Method or a polynomial root-finder gives us an estimate of $r_2$. These estimates can be plugged into 
+with $`a = -(A^2 + AE + F)`$, $`b = -\mu (2AB+BE)`$, and $`c = -{\mu}^2B^2`$. Solving this polynomial equation using either the Newton-Raphson Method or a polynomial root-finder gives us an estimate of $`r_2`$. These estimates can be plugged into 
 
-$$
+```math
 \rho_2 = A + \frac{{\mu}B}{r_2^3}
 \tag{25}
-$$
+```
 
-In the case where the Scalar Equation of Lagrange returns more than one positive root $r_2$ that also has a positive corresponding $\rho_2$, we have to test all the possible combinations of roots and rhos with the Method of Gauss and select the final answers that make the most physical sense for our own asteroid.
+In the case where the Scalar Equation of Lagrange returns more than one positive root $`r_2`$ that also has a positive corresponding $`\rho_2`$, we have to test all the possible combinations of roots and rhos with the Method of Gauss and select the final answers that make the most physical sense for our own asteroid.
 
 #### f and g series
 
-After deriving the initial magnitude of earth-asteroid vector of middle observation $r_2$, we can get the truncated second order f and g series along with known $\tau$: 
+After deriving the initial magnitude of earth-asteroid vector of middle observation $`r_2`$, we can get the truncated second order f and g series along with known $`\tau`$: 
 
-$$
+```math
 f_{i}=1-\frac{\mu}{2 r_{2}^{3}} \tau_{i}^{2}
 \tag{26}
-$$
+```
 
  and 
 
-$$
+```math
 g_{i}=\tau_{i}-\frac{\mu}{6 r_{2}^{3}} \tau_{i}^{3},
 \tag{27}
-$$
+```
 
- $c_1$ ,$c_3$ from known $u_2 = \frac{\mu}{r_2^{3}}$: 
+ $`c_1`$ ,$`c_3`$ from known $`u_2 = \frac{\mu}{r_2^{3}}`$: 
 
 <a id="equation-equation-c1-c3-for-the-first-step"></a>
 
-$$
+```math
 c_1 \approx \frac{\tau_3 - \frac{u_2 \tau_3^{3}}{6}}{\tau - \frac{u_2 \tau^{3}}{6}}
 \approx \frac{\tau_3}{\tau} (1 + \frac{u_2}{6}(\tau^{2} - \tau_3^{2}) ),
 \tag{28}
-$$
+```
 
  
 
-$$
+```math
 c_3 \approx \frac{-\tau_1 - \frac{u_2 \tau_3^{1}}{6}}{\tau - \frac{u_2 \tau^{3}}{6}}
 \approx \frac{-\tau_1}{\tau} (1 + \frac{u_2}{6}(\tau^{2} - \tau_1^{2}) ),
 \tag{29}
-$$
+```
 
- and $d_1$, $d_3$ from f and g series: 
+ and $`d_1`$, $`d_3`$ from f and g series: 
 
 <a id="equation-equation-d1-d3"></a>
 
-$$
+```math
 \begin{aligned}
 d_{1} &=\frac{-f_{3}}{f_{1} g_{3}-f_{3} g_{1}} \\
 d_{3} &=\frac{f_{1}}{f_{1} g_{3}-f_{3} g_{1}}. 
 \end{aligned}
 \tag{30}
-$$
+```
 
- With $c_1$ and $c_3$, we can get
+ With $`c_1`$ and $`c_3`$, we can get
 
 <a id="equation-equation-rho-from-c-and-d"></a>
 
-$$
+```math
 \begin{aligned}
 \rho_{1} &=\frac{c_{1} D_{11}+c_{2} D_{12}+c_{3} D_{13}}{c_{1} D_{o}} \\
 \rho_{2} &=\frac{c_{1} D_{21}+c_{2} D_{22}+c_{3} D_{23}}{c_{2} D_{o}} \\
 \rho_{3} &=\frac{c_{1} D_{31}+c_{2} D_{32}+c_{3} D_{33}}{c_{3} D_{o}},
 \end{aligned}
 \tag{31}
-$$
+```
 
  which then allows us to compute 
 
 <a id="equation-rho"></a>
 
-$$
+```math
 \begin{aligned}
 \vec{\rho_{1}} &= \hat{\rho_{1}} \cdot \rho_{1} \\
 \vec{\rho_{2}} &= \hat{\rho_{2}} \cdot \rho_{2} \\
 \vec{\rho_{3}} &= \hat{\rho_{3}} \cdot \rho_{3},
 \end{aligned}
 \tag{32}
-$$
+```
 
  and thus get 
 
-$$
+```math
 \begin{aligned}
 \vec{r_1} &= \vec{\rho_{1}} - \vec{R_1} \\
 \vec{r_2} &= \vec{\rho_{2}} - \vec{R_2} \\
 \vec{r_3} &= \vec{\rho_{3}} - \vec{R_3}.
 \end{aligned}
 \tag{33}
-$$
+```
 
  As 
 
-$$
+```math
 \dot{\vec{r_2}} =d_{1} \vec{r}_{1}+d_{3} \vec{r}_{3},
 \tag{34}
-$$
+```
 
- we now have $\vec{r_2}$ and $\dot{\vec{r_2}}$.
+ we now have $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$.
 
-There are two possible methods of determining the true magnitude of the earth-asteroid vector $r_2$ after getting the initial set of $\vec{r_2}$ and $\dot{\vec{r_2}}$. One is switching to use the f and g functions which will be discussed in the later subsection. The other is continuing to use f and g series, but using the one to the third or fourth order instead of the truncated one to the second order as we have $\dot{\vec{r_2}}$ this time. To get a more accurate value, we use f and g series expansion to the fourth order: 
+There are two possible methods of determining the true magnitude of the earth-asteroid vector $`r_2`$ after getting the initial set of $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$. One is switching to use the f and g functions which will be discussed in the later subsection. The other is continuing to use f and g series, but using the one to the third or fourth order instead of the truncated one to the second order as we have $`\dot{\vec{r_2}}`$ this time. To get a more accurate value, we use f and g series expansion to the fourth order: 
 
-$$
+```math
 \begin{array}{l}
 f_{i}=1-\frac{\mu}{2 r_{2}^{3}} \tau_{i}^{2}+\frac{\mu\left(\vec{r}_{2} \cdot \dot{\vec{r}}_{2}\right)}{2 r_{2}^{5}} \tau_{i}^{3}+\ldots \\
 g_{i}=\tau_{i}-\frac{\mu}{6 r_{2}^{3}} \tau_{i}^{3}+\ldots
 \end{array}
 \tag{35}
-$$
+```
 
- And instead of the truncated $c_1$ and $c_3$, we can get a more accurate value with the f and g series to the fourth order 
+ And instead of the truncated $`c_1`$ and $`c_3`$, we can get a more accurate value with the f and g series to the fourth order 
 
-$$
+```math
 c_{1}=\frac{g_{3}}{f_{1} g_{3}-g_{1} f_{3}}
 \tag{36}
-$$
+```
 
  
 
-$$
+```math
 \text { and } 
 c_{3}=\frac{-g_{1}}{f_{1} g_{3}-g_{1} f_{3}}.
 \tag{37}
-$$
+```
 
- Next, we can get and $d_1$, $d_3$ from f and g series according to eq.([30](#equation-equation-d1-d3)), $\rho_1$, $\rho_2$, and $\rho_3$ according to eq.([31](#equation-equation-rho-from-c-and-d)), and $\dot{\vec{{r_2}}}$ according to eq.([32](#equation-rho)), as they only depend on constant variables from observations and JPL-Horizons, and the f and g series. With $\tau_1$, $\tau_3$, new $\vec{r_2}$, and new $\dot{\vec{{r_2}}}$, we can attain a new f and g series expansion and we can proceed with the same procedures until the change in $\vec{r_2}$, $\vec{\rho_2}$, $r_2$, or ${\rho_2}$ is very small (to around $10^{-12}$). At that point, we can exit the loop and get a much closer $\vec{r_2}$ and $\dot{\vec{{r_2}}}$ compared to their real value. Thereupon, we can calculate the six orbital elements with the improved $\vec{r_2}$ and $\dot{\vec{{r_2}}}$.
+ Next, we can get and $`d_1`$, $`d_3`$ from f and g series according to eq.([30](#equation-equation-d1-d3)), $`\rho_1`$, $`\rho_2`$, and $`\rho_3`$ according to eq.([31](#equation-equation-rho-from-c-and-d)), and $`\dot{\vec{{r_2}}}`$ according to eq.([32](#equation-rho)), as they only depend on constant variables from observations and JPL-Horizons, and the f and g series. With $`\tau_1`$, $`\tau_3`$, new $`\vec{r_2}`$, and new $`\dot{\vec{{r_2}}}`$, we can attain a new f and g series expansion and we can proceed with the same procedures until the change in $`\vec{r_2}`$, $`\vec{\rho_2}`$, $`r_2`$, or $`{\rho_2}`$ is very small (to around $`10^{-12}`$). At that point, we can exit the loop and get a much closer $`\vec{r_2}`$ and $`\dot{\vec{{r_2}}}`$ compared to their real value. Thereupon, we can calculate the six orbital elements with the improved $`\vec{r_2}`$ and $`\dot{\vec{{r_2}}}`$.
 
 #### f and g functions
 
-After the first pass with f and g series, we have a new $\vec{r_2}$ and new $\dot{\vec{{r_2}}}$, which as the to calculate six orbital elements $\vec{r_2}$, $\dot{\vec{{r_2}}}$, and $\tau$s are the only necessary variables. We can obtain our initial six orbital elements, which are not yet accurate.
+After the first pass with f and g series, we have a new $`\vec{r_2}`$ and new $`\dot{\vec{{r_2}}}`$, which as the to calculate six orbital elements $`\vec{r_2}`$, $`\dot{\vec{{r_2}}}`$, and $`\tau`$s are the only necessary variables. We can obtain our initial six orbital elements, which are not yet accurate.
 
 From 
 
-$$
+```math
 \vec{r}_{1}=f_{1} \vec{r}_{2}+g_{1} \dot{\vec{r}}_{2}
 \tag{38}
-$$
+```
 
  and 
 
-$$
+```math
 \vec{r}_{3}=f_{3} \vec{r}_{2}+g_{3} \dot{\vec{r}}_{2},
 \tag{39}
-$$
+```
 
  and by converting them into the Cartesian coordinates, we get 
 
 <a id="equation-equation-xe-ye"></a>
 
-$$
+```math
 \begin{aligned}
 x_{e} &=f x_{e 2}+g \dot{x}_{e 2} \\
 y_{e} &=f y_{e 2}+g \dot{y}_{e 2}.
 \end{aligned}
 \tag{40}
-$$
+```
 
- As the true anomaly $\nu$ is the angle between the Perihelion vector $\vec{P}$ and the sun-asteroid vector $\vec{r}$, 
+ As the true anomaly $`\nu`$ is the angle between the Perihelion vector $`\vec{P}`$ and the sun-asteroid vector $`\vec{r}`$, 
 
-$$
+```math
 \begin{aligned}
 x_{e} &= r \cos\nu = a (\cos E - e) \\
 y_{e} &= r \sin \nu = a \sqrt{1 - e^{2}} \sin E,
 \end{aligned}
 \tag{41}
-$$
+```
 
- where $a$ is the semimajor axis, $e$ is the eccentricity, and $E$ is the eccentric anomaly. To derive $f_i$ and $g_i$, we convert eq.([40](#equation-equation-xe-ye)) to 
+ where $`a`$ is the semimajor axis, $`e`$ is the eccentricity, and $`E`$ is the eccentric anomaly. To derive $`f_i`$ and $`g_i`$, we convert eq.([40](#equation-equation-xe-ye)) to 
 
 <a id="equation-fgfunc1"></a>
 
-$$
+```math
 x_{e}\dot{y}_{e 2} 
 =f x_{e 2}\dot{y}_{e 2}+g \dot{x}_{e 2}\dot{y}_{e 2}
 \tag{42}
-$$
+```
 
  
 
 <a id="equation-fgfunc2"></a>
 
-$$
+```math
 y_{e}\dot{x}_{e 2} 
 =f y_{e 2}\dot{x}_{e 2}+g \dot{y}_{e 2}\dot{x}_{e 2}.
 \tag{43}
-$$
+```
 
  and 
 
 <a id="equation-fgfunc3"></a>
 
-$$
+```math
 x_{e}y_{e 2}
 =f x_{e 2}y_{e 2}+g \dot{x}_{e 2}y_{e 2}
 \tag{44}
-$$
+```
 
  
 
 <a id="equation-fgfunc4"></a>
 
-$$
+```math
 y_{e}x_{e 2} 
 =f y_{e 2}x_{e 2}+g \dot{y}_{e 2}x_{e 2}.
 \tag{45}
-$$
+```
 
  Subtracting eq.([43](#equation-fgfunc2)) from eq.([42](#equation-fgfunc1)) and subtracting eq.([45](#equation-fgfunc4)) from eq.([44](#equation-fgfunc3)), we get 
 
-$$
+```math
 \begin{aligned}
 f_{i}&=\frac{x_{i} \dot{y}_{2}-y_{i} \dot{x}_{2}}{x_{2} \dot{y}_{2}-y_{2} \dot{x}_{2}}\\
 g_{i}&=\frac{y_{i} x_{2}-x_{i} y_{2}}{x_{2} \dot{y}_{2}-y_{2} \dot{x}_{2}}.
 \end{aligned}
 \tag{46}
-$$
+```
 
  From 
 
-$$
+```math
 \begin{aligned}
 x_{e} &= r \cos\nu = a (\cos E - e) \\
 y_{e} &= r \sin \nu = a \sqrt{1 - e^{2}} \sin E,
 \end{aligned}
 \tag{47}
-$$
+```
 
  we get 
 
-$$
+```math
 \begin{aligned}
 \dot{x_{e}} &= -a \sin (E) \dot{E} \\
 \dot{y_{e}} &= a \sqrt{1 - e^{2}} \cos(E)\dot{E},
 \end{aligned}
 \tag{48}
-$$
+```
 
  and, as 
 
-$$
+```math
 \dot{E} = \frac{dE}{dt} = \frac{\sqrt{\mu a}}{a r},
 \tag{49}
-$$
+```
 
  
 
-$$
+```math
 n = \sqrt{\frac{\mu}{a^{3}}} = \frac{h}{a^{2} \sqrt{1 - e^{2}}},
 \tag{50}
-$$
+```
 
  and 
 
-$$
+```math
 x_{2} \dot{y}_{2}-y_{2} \dot{x}_{2} = h,
 \tag{51}
-$$
+```
 
  along with the Kepler’s equation, we get 
 
-$$
+```math
 \begin{aligned}
 f_i &= \frac{a (\cos E_i - e) \cdot a \sqrt{1 - e^{2}} \cos(E_2)\cdot \frac{\sqrt{\mu a}}{a r_2} - a \sqrt{1 - e^{2}} \sin E_i \cdot a \sin (E_2) \cdot \frac{\sqrt{\mu a}}{a r_2}}{h} \\
 & = \frac{a^{2}}{h} \cdot \dot{E_2} \sqrt{1 - e^{2}}
@@ -908,11 +926,11 @@ f_i &= \frac{a (\cos E_i - e) \cdot a \sqrt{1 - e^{2}} \cos(E_2)\cdot \frac{\sqr
 & = 1-\frac{a}{r_{2}}\left[1-\cos \Delta E_{i}\right]\\
 \end{aligned}
 \tag{52}
-$$
+```
 
  and 
 
-$$
+```math
 \begin{aligned}
 g_i &= \frac{a \sqrt{1 - e^{2}} \sin E_i \cdot a (\cos E_2 - e) - a (\cos E_i - e) \cdot a \sqrt{1 - e^{2}} \sin E_2}{h}\\
 & =  \frac{a^{2}}{h} \sqrt{1 - e^{2}}[\sin E_i (\cos E_2 - e) - (\cos E_i - e)\sin E_2]\\
@@ -922,29 +940,29 @@ g_i &= \frac{a \sqrt{1 - e^{2}} \sin E_i \cdot a (\cos E_2 - e) - a (\cos E_i - 
 & = \tau_{i}+\frac{1}{n}\left[\sin \Delta E_{i}-\Delta E_{i}\right].\\
 \end{aligned}
 \tag{53}
-$$
+```
 
  From the derieved equation, 
 
 <a id="equation-f-function"></a>
 
-$$
+```math
 f_{i}=1-\frac{a}{r_{2}}\left[1-\cos \Delta E_{i}\right]
 \tag{54}
-$$
+```
 
  
 
 <a id="equation-g-function"></a>
 
-$$
+```math
 g_{i}=\tau_{i}+\frac{1}{n}\left[\sin \Delta E_{i}-\Delta E_{i}\right],
 \tag{55}
-$$
+```
 
- $\Delta E_{i}$ should be obtained first. According to Kepler equation, we have 
+ $`\Delta E_{i}`$ should be obtained first. According to Kepler equation, we have 
 
-$$
+```math
 \begin{aligned}
 n(t_i - \tau) &= E_i - e\sin E_i \\
 n(t_2 - \tau) &= E_2 - e\sin E_2 \implies\\ 
@@ -953,84 +971,84 @@ n(t_i - t_2) & = E_i - E_2 - e\sin(E_2 + \Delta E_i) + e \sin E_2 \implies\\
 n \Delta t &= \Delta E_i - e \cos E_2 \sin \Delta E_i + e \sin E_2 (1 - \cos \Delta E_i).
 \end{aligned}
 \tag{56}
-$$
+```
 
- To get our true $\Delta E_i$, we employ Newton-Raphson method.Here, let $x = \Delta E_i,$ 
+ To get our true $`\Delta E_i`$, we employ Newton-Raphson method.Here, let $`x = \Delta E_i,`$ 
 
-$$
+```math
 \begin{aligned}
 e \cos E_2 &= 1 - \frac{r_2}{a}\\
-e \sin E_2 &= \frac{ \vec{r_2} \cdot \dot\vec{{r_2}}}{n a^{2}},\\
+e \sin E_2 &= \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}},\\
 \end{aligned}
 \tag{57}
-$$
+```
 
  we have 
 
-$$
-f(x) = x - (1 - \frac{r_2}{a}) \sin x + \frac{ \vec{r_2} \cdot \dot\vec{{r_2}}}{n a^{2}} (1 - \cos x) - n \Delta t
+```math
+f(x) = x - (1 - \frac{r_2}{a}) \sin x + \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} (1 - \cos x) - n \Delta t
 \tag{58}
-$$
+```
 
  
 
-$$
-f'(x) = 1 - (1 - \frac{r_2}{a}) \cos x + \frac{ \vec{r_2} \cdot \dot\vec{{r_2}}}{n a^{2}} \sin x.
+```math
+f'(x) = 1 - (1 - \frac{r_2}{a}) \cos x + \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} \sin x.
 \tag{59}
-$$
+```
 
- Before enter the iterations, we need to decide our initial $x$ value. When $e \leq 1$, $x_0 = n \Delta t$ is chosen. Otherwise, 
+ Before enter the iterations, we need to decide our initial $`x`$ value. When $`e \leq 1`$, $`x_0 = n \Delta t`$ is chosen. Otherwise, 
 
-$$
-x_0 = n \Delta t \pm 0.85 e - \frac{ \vec{r_2} \cdot \dot\vec{{r_2}}}{n a^{2}}
+```math
+x_0 = n \Delta t \pm 0.85 e - \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}}
 \tag{60}
-$$
+```
 
- where the \[$\pm$\] matches the sign of 
+ where the \[$`\pm`$\] matches the sign of 
 
-$$
-[\frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} \cos(n \Delta t - \frac{ \vec{r_2} \cdot \dot {\vec{r_2}}}{n a^{2}}) + (1 - \frac{r_2}{a}) \sin(n \Delta t - \frac{ \vec{r_2} \cdot \dot\vec{{r_2}}}{n a^{2}})]
+```math
+[\frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}} \cos(n \Delta t - \frac{ \vec{r_2} \cdot \dot {\vec{r_2}}}{n a^{2}}) + (1 - \frac{r_2}{a}) \sin(n \Delta t - \frac{ \vec{r_2} \cdot \dot{\vec{r_2}}}{n a^{2}})]
 \tag{61}
-$$
+```
 
- When the change in x approaches to zero (or $10^{-12}$ in our case, when $\Delta E_i = x$), and we exit the loop. Adopting this $\Delta E_i$ to eq.([54](#equation-f-function)) and eq.([55](#equation-g-function)), we have a more accurate new $\vec{r_2}$ and $\dot{\vec{r_2}}$.
+ When the change in x approaches to zero (or $`10^{-12}`$ in our case, when $`\Delta E_i = x`$), and we exit the loop. Adopting this $`\Delta E_i`$ to eq.([54](#equation-f-function)) and eq.([55](#equation-g-function)), we have a more accurate new $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$.
 
-### Orbital Elements from $\vec{r}$ and $\dot{\vec{r}}$
+### Orbital Elements from $`\vec{r}`$ and $`\dot{\vec{r}}`$
 
-Once we figure out values of $\vec{r}$ and $\dot{vec{r}}$, we can use standard formulas in order to find the six orbital elements of our asteroid.
+Once we figure out values of $`\vec{r}`$ and $`\dot{vec{r}}`$, we can use standard formulas in order to find the six orbital elements of our asteroid.
 
 #### Angular Momentum and Perihelion Vector
 
-Once we have our $\vec{r}$ and $\dot{\vec{v}}$ vectors, we are able to deduce each of the orbital elements. However, a preliminary to determining the actual elements, we calculate the angular momentum vector $\vec{h}$ and the perihelion vector $\vec{P}$.
+Once we have our $`\vec{r}`$ and $`\dot{\vec{v}}`$ vectors, we are able to deduce each of the orbital elements. However, a preliminary to determining the actual elements, we calculate the angular momentum vector $`\vec{h}`$ and the perihelion vector $`\vec{P}`$.
 
-The general idea of the vector $\vec{h}$ is that since the asteroid will always move along a single plane, the vectors $\vec{r}$ and $\dot{\vec{v}}$ will always lie on the orbital plane as well. This means that their cross product will be perpendicular to the orbital plane. Since the angular momentum vector is known to be perpendicular to both the $\vec{r}$ and $\dot{\vec{r}}$ vectors, $\vec{h}$ is an important invariant that allows us to pin down the location of the asteroid. We know the angular momentum $\vec{h}$ is constant because 
+The general idea of the vector $`\vec{h}`$ is that since the asteroid will always move along a single plane, the vectors $`\vec{r}`$ and $`\dot{\vec{v}}`$ will always lie on the orbital plane as well. This means that their cross product will be perpendicular to the orbital plane. Since the angular momentum vector is known to be perpendicular to both the $`\vec{r}`$ and $`\dot{\vec{r}}`$ vectors, $`\vec{h}`$ is an important invariant that allows us to pin down the location of the asteroid. We know the angular momentum $`\vec{h}`$ is constant because 
 
-$$
+```math
 \frac{d}{d t}(\vec{h})=\frac{d}{d t}(\vec{r} \times \dot{\vec{r}})=(\dot{\vec{r}} \times \dot{\vec{r}})+(\vec{r} \times \ddot{\vec{r}})=\vec{r} \times \ddot{\vec{r}}
 \tag{62}
-$$
+```
 
  and 
 
-$$
+```math
 \vec{r} \times \ddot{\vec{r}}=\vec{r} \times\left(-\mu \frac{\vec{r}}{r^{3}}\right)=-\mu\left(\frac{\vec{r} \times \vec{r}}{r^{3}}\right)=0,
 \tag{63}
-$$
+```
 
  and thus 
 
-$$
+```math
 \vec{h}=(\vec{r} \times \dot{\vec{r}})=c
 \tag{64}
-$$
+```
 
  where c is a constant.
 
-In the following sections, we utilize the notation $h_x$, $h_y$, and $h_z$ to represent the magnitude of $\vec{h}$ in the x, y, and z-directions.
+In the following sections, we utilize the notation $`h_x`$, $`h_y`$, and $`h_z`$ to represent the magnitude of $`\vec{h}`$ in the x, y, and z-directions.
 
-The vector $\vec{h}$ also allows us to find the perihelion vector $\vec{P}$, a vector that points from the Sun towards the point of the asteroid’s perihelion, as 
+The vector $`\vec{h}`$ also allows us to find the perihelion vector $`\vec{P}`$, a vector that points from the Sun towards the point of the asteroid’s perihelion, as 
 
-$$
+```math
 \begin{aligned}
 \vec{h} \times \ddot{\vec{r}} &=\vec{h} \times\left(-\mu \frac{\vec{r}}{r^{3}}\right) \\
 &=-\left(\frac{\mu}{r^{3}}\right) \vec{h} \times \vec{r} \\
@@ -1042,214 +1060,214 @@ $$
 &=-\mu \frac{d \hat{r}}{d t}.
 \end{aligned}
 \tag{65}
-$$
+```
 
  By integrating the equation above with respect to time, we get 
 
-$$
+```math
 \vec{h} \times \dot{\vec{r}}=-(\mu \hat{r}+\vec{P}).
 \tag{66}
-$$
+```
 
  And thus, the perihelion vector can be calculated as 
 
-$$
+```math
 \vec{P} = -\vec{h} \times \dot{\vec{r}}-\hat{r},
 \tag{67}
-$$
+```
 
- where $\hat{r}$ is the unit vector in the direction of $\vec{r}$.
+ where $`\hat{r}`$ is the unit vector in the direction of $`\vec{r}`$.
 
 #### Semimajor Axis
 
 The next step in determining the orbital elements is to calculate the semimajor axis. To do so, we use the Vis-Viva Equation, which states that
 
-$$
+```math
 v^2 = \frac{2}{r} - \frac{1}{a}
 \tag{68}
-$$
+```
 
-where $v = \dot{\vec{r}} \cdot \dot{\vec{r}}$ is the velocity of the asteroid and $r = \sqrt{\vec{r} \cdot \vec{r}}$ is its distance from the Sun.
+where $`v = \dot{\vec{r}} \cdot \dot{\vec{r}}`$ is the velocity of the asteroid and $`r = \sqrt{\vec{r} \cdot \vec{r}}`$ is its distance from the Sun.
 
 #### Eccentricity
 
-Performing vector manipulations on the equation $\vec{P} = -\vec{h} \times \dot{\vec{r}}-\hat{r}$ gives us the well-known equation 
+Performing vector manipulations on the equation $`\vec{P} = -\vec{h} \times \dot{\vec{r}}-\hat{r}`$ gives us the well-known equation 
 
-$$
+```math
 \frac{h^2}{r} = 1+ P\cos{\nu} \implies r = \frac{h^2}{1+P\cos{\nu}} = \frac{a(1-e^2)}{1+e\cos{\nu}},
-$$
+```
 
- where the last equation represents the polar form of an ellipse ($e$ = eccentricity, $a$ = semimajor axis). Equating the numerator and denominator, we obtain
+ where the last equation represents the polar form of an ellipse ($`e`$ = eccentricity, $`a`$ = semimajor axis). Equating the numerator and denominator, we obtain
 
-$$
+```math
 h^2 = a(1-e^2) \implies e = \sqrt{1-\frac{h^2}{a}}
 \tag{69}
-$$
+```
 
-In addition, we also obtain the equality $|P| = e$.
+In addition, we also obtain the equality $`|P| = e`$.
 
 #### Inclination
 
-The inclination is the angle between the ecliptic plane and the orbital plane of the asteroid at its ascending node. To obtain equations for this, we can turn to the $\vec{h}$ vector, which is perpendicular to the orbital plane. Thus, performing some right-angle trigonometry, we obtain the equation 
+The inclination is the angle between the ecliptic plane and the orbital plane of the asteroid at its ascending node. To obtain equations for this, we can turn to the $`\vec{h}`$ vector, which is perpendicular to the orbital plane. Thus, performing some right-angle trigonometry, we obtain the equation 
 
-$$
+```math
 \tan(i) = {\frac{\sqrt{h_x^2+h_y^2}}{h_z}}
-$$
+```
 
- Note that $0^{\circ} < i < 180^{\circ}$; therefore the value of $\tan{i}$ is sufficient to uniquely determine $i$.
+ Note that $`0^{\circ} < i < 180^{\circ}`$; therefore the value of $`\tan{i}`$ is sufficient to uniquely determine $`i`$.
 
 #### Longitude of Ascending Node
 
 The Longitude of Ascending Node can be expressed in two different ways in terms of its inclination. They are:
 
-$$
+```math
 \begin{array}{l}
 \sin \Omega=\frac{h_{x}}{h \sin i} \\
 \cos \Omega=-\frac{h_{y}}{h \sin i}.
 \end{array}
 \tag{70}
-$$
+```
 
-These two equations can be solved simultaneously to return one angle between $0^{\circ}$ and $360^{\circ}$.
+These two equations can be solved simultaneously to return one angle between $`0^{\circ}`$ and $`360^{\circ}`$.
 
 #### Argument of Perihelion
 
-To calculate the argument of perihelion $\omega$, we write $\omega = U - \nu$, where $U$ is the angle between the ascending node and asteroid itself, and the true anomaly $\nu$ is the angle between the ascending node and the point of perihelion.
+To calculate the argument of perihelion $`\omega`$, we write $`\omega = U - \nu`$, where $`U`$ is the angle between the ascending node and asteroid itself, and the true anomaly $`\nu`$ is the angle between the ascending node and the point of perihelion.
 
-Doing some vector manipulations involving $\hat{n}$, we can obtain two equations for $\cos{U}$ and $\sin{U}$ respectively:
+Doing some vector manipulations involving $`\hat{n}`$, we can obtain two equations for $`\cos{U}`$ and $`\sin{U}`$ respectively:
 
-$$
+```math
 \cos U=\frac{r_x \cos \Omega+r_y \sin \Omega}{r}.
 \tag{71}
-$$
+```
 
  
 
-$$
+```math
 \sin U=\frac{z}{r \sin i}.
 \tag{72}
-$$
+```
 
-Together, these two equations allow us to calculate the value of $U$ without ambiguity. Afterward, more vector manipulations yield
+Together, these two equations allow us to calculate the value of $`U`$ without ambiguity. Afterward, more vector manipulations yield
 
-$$
+```math
 \sin{\nu} = \frac{a(1-e^2)}{eh}\frac{\vec{r} \cdot \dot{\vec{r}}}{r}
-$$
+```
 
  
 
-$$
+```math
 \cos{\nu} = \frac{1}{e}\left(\frac{a(1-e^2)}{r}-1\right)
-$$
+```
 
 .
 
-These two equations determine $\nu$ exactly. Finally, $\omega$ can be calculated from $U-\nu$, taking modulo $360$ if necessary.
+These two equations determine $`\nu`$ exactly. Finally, $`\omega`$ can be calculated from $`U-\nu`$, taking modulo $`360`$ if necessary.
 
 #### Mean Anomaly
 
 To determine the mean anomaly, we first solve for the eccentric anomaly, which is the angle obtained by projecting the path of the asteroid into a circle using a vertical stretch. To find the eccentric anomaly, we start with a well-known equation that follows from the definition of an ellipse and trigonometry:
 
-$$
+```math
 r = a(1-e\cos{E}) \implies \cos{E} = \frac{1}{e}(1-\frac{r}{a})
-$$
+```
 
-The mean anomaly $M$ is simply defined to be equal to $E-e\sin{E}$. The Mean Anomaly is actually proportional to the amount of area the asteroid sweeps out since the time of last Perihelion (Finch, S. R. 2000). Due to Kepler’s laws, this means that the mean anomaly changes linearly, which allows us to write an alternative equation:
+The mean anomaly $`M`$ is simply defined to be equal to $`E-e\sin{E}`$. The Mean Anomaly is actually proportional to the amount of area the asteroid sweeps out since the time of last Perihelion (Finch, S. R. 2000). Due to Kepler’s laws, this means that the mean anomaly changes linearly, which allows us to write an alternative equation:
 
-$$
+```math
 \Delta M = \sqrt{\frac{\mu}{a^3}}\cdot\Delta \tau
-$$
+```
 
- where $\tau$ is a unit of time (Gaussian days) designed to force $\mu = GM_{Sun} = 1$. (As an aside, $n = \sqrt{\frac{\mu}{a^3}}$ is known as the mean angular motion. It reflects Kepler’s Third Law, which states that the square of the period of any orbit is proportional to the cube of the semimajor axis.)
+ where $`\tau`$ is a unit of time (Gaussian days) designed to force $`\mu = GM_{Sun} = 1`$. (As an aside, $`n = \sqrt{\frac{\mu}{a^3}}`$ is known as the mean angular motion. It reflects Kepler’s Third Law, which states that the square of the period of any orbit is proportional to the cube of the semimajor axis.)
 
 ### Method of Laplace
 
-Like the Method of Gauss, the Method of Laplace takes in three observations and their corresponding Sun Vectors and outputs $\vec{r_2}$ and $\dot{\vec{r_2}}$. However, the Method of Laplace also takes $\dot{\vec{R_2}}$ as an input as well as the constant 
+Like the Method of Gauss, the Method of Laplace takes in three observations and their corresponding Sun Vectors and outputs $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$. However, the Method of Laplace also takes $`\dot{\vec{R_2}}`$ as an input as well as the constant 
 
-$$
+```math
 \frac{M_{Earth+Moon}}{M_{Sun}} = \frac{1}{328900.5}
 \tag{73}
-$$
+```
 
 The usage of extra constants, as well as the application of a truncated Taylor series early in the Method of Laplace makes it less accurate in predicting orbital elements than the Method of Gauss.
 
-The Method of Laplace starts by considering the Taylor expansions with respect to $\tau$ of $\hat{\rho_1}-\hat{\rho_2}$ and $\hat{\rho_3}-\hat{\rho_2}$, and truncates each Taylor expansion after two terms. Treating the two resulting equations as a system of equations allows us to solve for $\dot{\hat{\rho}}$ and $\ddot{\hat{\rho}}$, and ultimately results in the following two equations: 
+The Method of Laplace starts by considering the Taylor expansions with respect to $`\tau`$ of $`\hat{\rho_1}-\hat{\rho_2}`$ and $`\hat{\rho_3}-\hat{\rho_2}`$, and truncates each Taylor expansion after two terms. Treating the two resulting equations as a system of equations allows us to solve for $`\dot{\hat{\rho}}`$ and $`\ddot{\hat{\rho}}`$, and ultimately results in the following two equations: 
 
-$$
+```math
 \begin{aligned}
         \dot{\hat{\rho_2}} &= \frac{{\tau_3}^2(\hat{\rho_1}-\hat{\rho_2}) - {\tau_1}^2(\hat{\rho_3}-\hat{\rho_2})}{\tau_1\tau_2\tau_3}\\
         \ddot{\hat{\rho_2}} &= -2\frac{{\tau_3}(\hat{\rho_1}-\hat{\rho_2}) - {\tau_1}(\hat{\rho_3}-\hat{\rho_2})}{\tau_1\tau_2\tau_3}
     \end{aligned}
 \tag{74}
-$$
+```
 
- (where $\tau_1 = t_3 - t_2$, $\tau_2 = t_3 - t_1$, and $\tau_3 = t_1 - t_2$)
+ (where $`\tau_1 = t_3 - t_2`$, $`\tau_2 = t_3 - t_1`$, and $`\tau_3 = t_1 - t_2`$)
 
-Thus, we can calculate $\dot{\hat{\rho_2}}$ and $\ddot{\hat{\rho_2}}$ directly from the inputs to our function. The next step in Method of Lagrange is to solve for $r_2$ and $\rho_2$
+Thus, we can calculate $`\dot{\hat{\rho_2}}`$ and $`\ddot{\hat{\rho_2}}`$ directly from the inputs to our function. The next step in Method of Lagrange is to solve for $`r_2`$ and $`\rho_2`$
 
-To solve for $r_2$ and $\rho_2$, we require two equations; one which takes $r_2$ as an input and returns $\rho_2$, and one which takes $\rho_2$ as an input and outputs $r_2$. One of the two equations which relate these two constants is the following:
+To solve for $`r_2`$ and $`\rho_2`$, we require two equations; one which takes $`r_2`$ as an input and returns $`\rho_2`$, and one which takes $`\rho_2`$ as an input and outputs $`r_2`$. One of the two equations which relate these two constants is the following:
 
-$$
+```math
 \rho_2 = \frac{A}{{r_2}^3}-B
 \tag{75}
-$$
+```
 
  where 
 
-$$
+```math
 A = \frac{\hat{\rho_2}\times\dot{\hat{\rho_2}\cdot\vec{R_2}}}{\hat{\rho_2}\times\dot{\hat{\rho_2}\cdot\ddot{\hat{\rho_2}}}}
 \tag{76}
-$$
+```
 
  and 
 
-$$
+```math
 B = \left(\frac{1+\frac{1}{328900.5}}{R_2^3}\right)A
 \tag{77}
-$$
+```
 
- The other equation involving $\rho_2$ and $r_2$ is 
+ The other equation involving $`\rho_2`$ and $`r_2`$ is 
 
-$$
+```math
 r_2^2 = \rho_2^2 + R_2^2 -2\rho_2(\hat{\rho_2}\cdot\hat{R_2})
 \tag{78}
-$$
+```
 
  which is just the result of expanding out the equality 
 
-$$
+```math
 \vec{r_2}\cdot\vec{r_2} = (\vec{\rho_2} - \vec{R_2}) \cdot (\vec{\rho_2} - \vec{R_2})
 \tag{79}
-$$
+```
 
- Note that $\hat{\rho_2}$, $\dot{\hat{\rho_2}}$, $\ddot{\hat{\rho_2}}$, $\vec{R_2}$ are all constants, so the above two equations really only do depend on $\rho_2$ and $r_2$. Thus, we can iterate between the two equations to find the exact values of $\rho_2$ and $r_2$ in the following way:
+ Note that $`\hat{\rho_2}`$, $`\dot{\hat{\rho_2}}`$, $`\ddot{\hat{\rho_2}}`$, $`\vec{R_2}`$ are all constants, so the above two equations really only do depend on $`\rho_2`$ and $`r_2`$. Thus, we can iterate between the two equations to find the exact values of $`\rho_2`$ and $`r_2`$ in the following way:
 
-1.  Pick a value for $r_1$.
+1.  Pick a value for $`r_1`$.
 
-2.  Obtain $\rho_2$ from $\rho_2 = \frac{A}{r_2^3} - B$
+2.  Obtain $`\rho_2`$ from $`\rho_2 = \frac{A}{r_2^3} - B`$
 
-3.  Obtain $r_2$ from $r_2^2 = \rho_2^2 + R_2^2 - 2\rho_2(\hat{\rho_2}\cdot\vec{R_2})$
+3.  Obtain $`r_2`$ from $`r_2^2 = \rho_2^2 + R_2^2 - 2\rho_2(\hat{\rho_2}\cdot\vec{R_2})`$
 
-4.  Repeat steps 2 and 3 until both $\rho_2$ and $r_2$ converge to some value.
+4.  Repeat steps 2 and 3 until both $`\rho_2`$ and $`r_2`$ converge to some value.
 
-Once we obtain $r_2$ and $\rho_2$, we can calculate $\dot{\rho_2}$ using the following equation: 
+Once we obtain $`r_2`$ and $`\rho_2`$, we can calculate $`\dot{\rho_2}`$ using the following equation: 
 
-$$
+```math
 \dot{\rho_2} = -\frac{1}{2}\left(\frac{1}{r_2^3} - \frac{1+\frac{1}{328900.5}}{R_2^3}\right)\left[\frac{\hat{\rho_2} \times  \ddot{\hat{\rho_2}}\cdot\vec{R_2}}{\hat{\rho_2} \times \dot{\hat{\rho_2}} \cdot \ddot{\hat{\rho_2}}}\right]
 \tag{80}
-$$
+```
 
- Finally, $\vec{r_2}$ and $\dot{\vec{r_2}}$ can be determined from 
+ Finally, $`\vec{r_2}`$ and $`\dot{\vec{r_2}}`$ can be determined from 
 
-$$
+```math
 \begin{aligned}
         \vec{r_2} &= \rho_2\hat{\rho_2} - \vec{R_2}\\
         \dot{\vec{r_2}} &= \dot{\rho_2}\hat{\rho_2} + \rho_2\dot{\hat{\rho_2}} - \dot{\vec{R_2}}
     \end{aligned}
 \tag{81}
-$$
+```
 
- where $\vec{R_2}$ and $\dot{\vec{R_2}}$ are both determined from JPL Horizons.\
+ where $`\vec{R_2}`$ and $`\dot{\vec{R_2}}`$ are both determined from JPL Horizons.\
 
 ## Raw Data/MPC report
 
@@ -1966,7 +1984,7 @@ $$
 </tr>
 <tr>
 <td style="text-align: left;">CON</td>
-<td style="text-align: left;">[adamwr@pnw.edu]</td>
+<td style="text-align: left;">Contact omitted</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
@@ -2076,7 +2094,7 @@ $$
 </tr>
 <tr>
 <td style="text-align: left;">CON</td>
-<td style="text-align: left;">[adamwr@pnw.edu]</td>
+<td style="text-align: left;">Contact omitted</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
@@ -2186,7 +2204,7 @@ $$
 </tr>
 <tr>
 <td style="text-align: left;">CON</td>
-<td colspan="2" style="text-align: left;">[cassandra.fallscheer@cwu.edu]</td>
+<td colspan="2" style="text-align: left;">Contact omitted</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
@@ -2334,15 +2352,26 @@ SOLAR SYSTEM EXPLORATION. 2019. *OSIRIS-REx*. <https://solarsystem.nasa.gov/miss
 
 </div>
 
+## Run the code
+
+I used Python 3.12 with NumPy 1.26.4, PyEphem 4.2.1, Astropy 6.1.3, and Matplotlib 3.9.2 for the recovered examples. From the repository root, I run my orbit and plate-reduction scripts like this:
+
+```sh
+python -m pip install numpy==1.26.4 ephem==4.2.1 astropy==6.1.3 matplotlib==3.9.2
+cd code/Michelle_Dong_2020_OD
+PYTHONPATH=.. python DongOD.py
+python LSPR.py
+```
+
+`2020test.txt` has the course observations for 2000 VJ61. The 2003 GE42 inputs we used are in the [Results](#results) tables.
+
 ## File guide
 
-Here’s what each file is for and how we used it.
+Here’s what each file in this repo is for.
 
 ### Start here
 
-- [`FILES.tsv`](FILES.tsv) Where each file came from, with its SHA-256 checksum.
 - [`README.md`](README.md) Our final report and my notes on what each project file is for.
-- [`START-HERE.md`](START-HERE.md) The short version of how the folders fit together and how to run my Python scripts.
 
 ### My code and test inputs
 
@@ -2371,129 +2400,3 @@ Here’s what each file is for and how we used it.
 - [`main.tex`](reports/source/main.tex) The LaTeX source for our team report in Overleaf.
 - [`sspod.bib`](reports/source/sspod.bib) The bibliography entries we cite in the report.
 - [`SSP_The_Black_Rhinos_Final_Report.pdf`](reports/SSP_The_Black_Rhinos_Final_Report.pdf) The final Black Rhinos report as we submitted it, with the original layout and page numbers.
-- [`FINALREPORT-2.pdf`](reports/versions/FINALREPORT-2.pdf) A separate version of our team report, kept so we can see how the write-up changed.
-
-### July 2 observations
-
-- [`Jul2 Astrometry/Aperture_Set_Aligned_GE42.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Aperture_Set_Aligned_GE42.fits) The aligned July 2 image saved with our aperture setup for the measurements.
-- [`Aperture_Set_Aligned_GE42.jpg`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Aperture_Set_Aligned_GE42.jpg) A quick view of the aperture setup on the aligned July 2 image.
-- [`Magnitude Determination 1.xlsx`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Magnitude%20Determination%201.xlsx) Our spreadsheet for calculating the asteroid’s magnitude from the July 2 images.
-- [`Measurements1.xls`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Measurements1.xls) The AstroImageJ measurements from the July 2 reduction.
-- [`Screen Shot 2020-07-10 at 10.42.12.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2010.42.12.png) A screenshot saved at 10:42:12 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 14.40.36.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2014.40.36.png) A screenshot saved at 14:40:36 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 14.42.32.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2014.42.32.png) A screenshot saved at 14:42:32 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 16.39.10.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2016.39.10.png) A screenshot saved at 16:39:10 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 17.36.35.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2017.36.35.png) A screenshot saved at 17:36:35 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 17.52.03.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2017.52.03.png) A screenshot saved at 17:52:03 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 17.52.20.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2017.52.20.png) A screenshot saved at 17:52:20 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 18.01.09.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2018.01.09.png) A screenshot saved at 18:01:09 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 18.01.22.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2018.01.22.png) A screenshot saved at 18:01:22 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 18.02.24.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2018.02.24.png) A screenshot saved at 18:02:24 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 18.51.51.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2018.51.51.png) A screenshot saved at 18:51:51 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 18.53.42.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2018.53.42.png) A screenshot saved at 18:53:42 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 18.53.57.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2018.53.57.png) A screenshot saved at 18:53:57 while we worked through the July 2 astrometry.
-- [`Screen Shot 2020-07-10 at 18.58.35.png`](data/observations/Jul2%20GE42%20CUB10/Jul2%20Astrometry/Screen%20Shot%202020-07-10%20at%2018.58.35.png) A screenshot saved at 18:58:35 while we worked through the July 2 astrometry.
-- [`Jul2_Aligned/2003GE42 - CUB 10_5194525_Lum_000_red.fits.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Aligned/2003GE42%20-%20CUB%2010_5194525_Lum_000_red.fits.fits) Aligned July 2 luminance frame 000, ready to compare with the other frames.
-- [`Jul2_Aligned/2003GE42 - CUB 10_5194525_Lum_002_red.fits.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Aligned/2003GE42%20-%20CUB%2010_5194525_Lum_002_red.fits.fits) Aligned July 2 luminance frame 002, ready to compare with the other frames.
-- [`Jul2_Aligned/2003GE42 - CUB 10_5194525_Lum_004_red.fits.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Aligned/2003GE42%20-%20CUB%2010_5194525_Lum_004_red.fits.fits) Aligned July 2 luminance frame 004, ready to compare with the other frames.
-- [`Jul2_DSO-14_master_frames/DSO-14_mbias_535417.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_DSO-14_master_frames/DSO-14_mbias_535417.fits) The July 2 master bias frame we used to remove the CCD readout offset.
-- [`Jul2_DSO-14_master_frames/DSO-14_mdark_20.0_535429.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_DSO-14_master_frames/DSO-14_mdark_20.0_535429.fits) The July 2 master dark frame for the 20-second DSO-14 images.
-- [`Jul2_DSO-14_master_frames/DSO-14_mflat_Lum_535340.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_DSO-14_master_frames/DSO-14_mflat_Lum_535340.fits) The July 2 master luminance flat for correcting uneven response across the image.
-- [`Jul2_DSO-14_raw/2003GE42 - CUB 10_5194525_Lum_000.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_DSO-14_raw/2003GE42%20-%20CUB%2010_5194525_Lum_000.fits) Raw July 2 DSO-14 luminance exposure 000 for reducing the asteroid images.
-- [`Jul2_DSO-14_raw/2003GE42 - CUB 10_5194525_Lum_001.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_DSO-14_raw/2003GE42%20-%20CUB%2010_5194525_Lum_001.fits) Raw July 2 DSO-14 luminance exposure 001 for reducing the asteroid images.
-- [`Jul2_DSO-14_raw/2003GE42 - CUB 10_5194525_Lum_002.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_DSO-14_raw/2003GE42%20-%20CUB%2010_5194525_Lum_002.fits) Raw July 2 DSO-14 luminance exposure 002 for reducing the asteroid images.
-- [`Jul2_DSO-14_raw/2003GE42 - CUB 10_5194525_Lum_003.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_DSO-14_raw/2003GE42%20-%20CUB%2010_5194525_Lum_003.fits) Raw July 2 DSO-14 luminance exposure 003 for reducing the asteroid images.
-- [`Jul2_DSO-14_raw/2003GE42 - CUB 10_5194525_Lum_004.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_DSO-14_raw/2003GE42%20-%20CUB%2010_5194525_Lum_004.fits) Raw July 2 DSO-14 luminance exposure 004 for reducing the asteroid images.
-- [`Jul2_DSO-14_raw/2003GE42 - CUB 10_5194525_Lum_005.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_DSO-14_raw/2003GE42%20-%20CUB%2010_5194525_Lum_005.fits) Raw July 2 DSO-14 luminance exposure 005 for reducing the asteroid images.
-- [`Jul2_Reduced 3/2003GE42 - CUB 10_5194525_Lum_000_red.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%203/2003GE42%20-%20CUB%2010_5194525_Lum_000_red.fits) Reduced July 2 luminance frame 000 in our three-image working set.
-- [`Jul2_Reduced 3/2003GE42 - CUB 10_5194525_Lum_002_red.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%203/2003GE42%20-%20CUB%2010_5194525_Lum_002_red.fits) Reduced July 2 luminance frame 002 in our three-image working set.
-- [`Jul2_Reduced 3/2003GE42 - CUB 10_5194525_Lum_004_red.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%203/2003GE42%20-%20CUB%2010_5194525_Lum_004_red.fits) Reduced July 2 luminance frame 004 in our three-image working set.
-- [`Jul2_Reduced 6/2003GE42 - CUB 10_5194525_Lum_000_red.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/2003GE42%20-%20CUB%2010_5194525_Lum_000_red.fits) Reduced July 2 luminance frame 000 in our six-image working set.
-- [`Jul2_Reduced 6/2003GE42 - CUB 10_5194525_Lum_000_red.fits.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/2003GE42%20-%20CUB%2010_5194525_Lum_000_red.fits.fits) The saved .fits.fits copy of July 2 luminance frame 000 in our six-image reduction folder.
-- [`Jul2_Reduced 6/2003GE42 - CUB 10_5194525_Lum_001_red.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/2003GE42%20-%20CUB%2010_5194525_Lum_001_red.fits) Reduced July 2 luminance frame 001 in our six-image working set.
-- [`Jul2_Reduced 6/2003GE42 - CUB 10_5194525_Lum_002_red.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/2003GE42%20-%20CUB%2010_5194525_Lum_002_red.fits) Reduced July 2 luminance frame 002 in our six-image working set.
-- [`Jul2_Reduced 6/2003GE42 - CUB 10_5194525_Lum_002_red.fits.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/2003GE42%20-%20CUB%2010_5194525_Lum_002_red.fits.fits) The saved .fits.fits copy of July 2 luminance frame 002 in our six-image reduction folder.
-- [`Jul2_Reduced 6/2003GE42 - CUB 10_5194525_Lum_003_red.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/2003GE42%20-%20CUB%2010_5194525_Lum_003_red.fits) Reduced July 2 luminance frame 003 in our six-image working set.
-- [`Jul2_Reduced 6/2003GE42 - CUB 10_5194525_Lum_004_red.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/2003GE42%20-%20CUB%2010_5194525_Lum_004_red.fits) Reduced July 2 luminance frame 004 in our six-image working set.
-- [`Jul2_Reduced 6/2003GE42 - CUB 10_5194525_Lum_004_red.fits.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/2003GE42%20-%20CUB%2010_5194525_Lum_004_red.fits.fits) The saved .fits.fits copy of July 2 luminance frame 004 in our six-image reduction folder.
-- [`Jul2_Reduced 6/2003GE42 - CUB 10_5194525_Lum_005_red.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/2003GE42%20-%20CUB%2010_5194525_Lum_005_red.fits) Reduced July 2 luminance frame 005 in our six-image working set.
-- [`Jul2_Reduced 6/Fake Stablized GE42.fits`](data/observations/Jul2%20GE42%20CUB10/Jul2_Reduced%206/Fake%20Stablized%20GE42.fits) A working image in the six-frame July 2 reduction folder, with its original name.
-
-### July 3 observations
-
-- [`0703_GE42_Aligned_Reduced0000.fits`](data/observations/Jul3%20GE42%20CUB6/0703_GE42_Aligned_Reduced0000.fits) Aligned and reduced July 3 image 0000 from the CUB6 observing folder.
-- [`0703_GE42_Aligned_Reduced0001.fits`](data/observations/Jul3%20GE42%20CUB6/0703_GE42_Aligned_Reduced0001.fits) Aligned and reduced July 3 image 0001 from the CUB6 observing folder.
-- [`0703_GE42_Aligned_Reduced0002.fits`](data/observations/Jul3%20GE42%20CUB6/0703_GE42_Aligned_Reduced0002.fits) Aligned and reduced July 3 image 0002 from the CUB6 observing folder.
-- [`0703Measurements.xls`](data/observations/Jul3%20GE42%20CUB6/0703Measurements.xls) The measurement table saved with the July 3 CUB6 images.
-
-### July 10 observations
-
-- [`0710_2_2Measurements2003GE42.xls`](data/observations/Jul10%20GE42%20CUB10/0710_GE42_reduced_112233/0710_2_2Measurements2003GE42.xls) Our AstroImageJ measurement table for the July 10 set 2, frame 002.
-- [`2003GE42_set2_002_red.txt`](data/observations/Jul10%20GE42%20CUB10/0710_GE42_reduced_112233/2003GE42_set2_002_red.txt) The text measurements saved for that same reduced July 10 frame.
-
-### July 14 observations
-
-- [`2003GE42_600s_001.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_600s_001.fits) July 14 asteroid exposure 001 from the 600-second series.
-- [`2003GE42_600s_002.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_600s_002.fits) July 14 asteroid exposure 002 from the 600-second series.
-- [`2003GE42_set1_001.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_set1_001.fits) July 14 asteroid image from observing set 1, frame 001.
-- [`2003GE42_set1_002.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_set1_002.fits) July 14 asteroid image from observing set 1, frame 002.
-- [`2003GE42_set1_003.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_set1_003.fits) July 14 asteroid image from observing set 1, frame 003.
-- [`2003GE42_set2_001.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_set2_001.fits) July 14 asteroid image from observing set 2, frame 001.
-- [`2003GE42_set2_002.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_set2_002.fits) July 14 asteroid image from observing set 2, frame 002.
-- [`2003GE42_set2_003.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_set2_003.fits) July 14 asteroid image from observing set 2, frame 003.
-- [`2003GE42_set3_001.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_set3_001.fits) July 14 asteroid image from observing set 3, frame 001.
-- [`2003GE42_set3_002.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_set3_002.fits) July 14 asteroid image from observing set 3, frame 002.
-- [`2003GE42_set3_003.fits`](data/observations/Jul14%20GE42%20CUB10/2003GE42_set3_003.fits) July 14 asteroid image from observing set 3, frame 003.
-
-### Our observing requests
-
-- [`Astro Observation Request #6.pdf`](data/observing-requests/Astro%20Observation%20Request%20%236.pdf) The PDF of our observing request #6 for 2003 GE42.
-- [`Astro Observing Request # 2 Revision (2).pdf`](data/observing-requests/Astro%20Observing%20Request%20%23%202%20Revision%20%282%29.pdf) The PDF of the second saved revision of our observing request #2 for 2003 GE42.
-- [`Astro Observing Request # 2 Revision.docx`](data/observing-requests/Astro%20Observing%20Request%20%23%202%20Revision.docx) The editable copy of our revised observing request #2 for 2003 GE42.
-- [`Astro Observing Request # 2 Revision.pdf`](data/observing-requests/Astro%20Observing%20Request%20%23%202%20Revision.pdf) The PDF of our revised observing request #2 for 2003 GE42.
-- [`Astro Observing Request #2.docx`](data/observing-requests/Astro%20Observing%20Request%20%232.docx) The editable copy of our observing request #2 for 2003 GE42.
-- [`Astro Observing Request #2.pdf`](data/observing-requests/Astro%20Observing%20Request%20%232.pdf) The PDF of our observing request #2 for 2003 GE42.
-- [`Astro Observing Request #3.pdf`](data/observing-requests/Astro%20Observing%20Request%20%233.pdf) The PDF of our observing request #3 for 2003 GE42.
-- [`Astro Observing Request #4 Revision.pdf`](data/observing-requests/Astro%20Observing%20Request%20%234%20Revision.pdf) The PDF of our revised observing request #4 for 2003 GE42.
-- [`Astro Observing Request #4.pdf`](data/observing-requests/Astro%20Observing%20Request%20%234.pdf) The PDF of our observing request #4 for 2003 GE42.
-- [`Astro Observing Request #5.pdf`](data/observing-requests/Astro%20Observing%20Request%20%235.pdf) The PDF of our observing request #5 for 2003 GE42.
-
-### Reduction notes and measurements
-
-- [`Data Reduction July22.docx`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Data%20Reduction%20July22.docx) The notes we used to work through the July 22 images and record our results.
-- [`Magnitude Determination 1.xlsx`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Magnitude%20Determination%201.xlsx) Our spreadsheet for calculating the asteroid’s magnitude from the July 22 images.
-- [`Measurements 0722 image22.xls`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Measurements%200722%20image22.xls) The AstroImageJ measurements we saved for July 22 image 22.
-- [`Measurements 0722 Image33.xls`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Measurements%200722%20Image33.xls) The AstroImageJ measurements we saved for July 22 image 33.
-- [`Measurements0722 IMAGE11.xls`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Measurements0722%20IMAGE11.xls) The AstroImageJ measurements we saved for July 22 image 11.
-- [`Screen Shot 2020-07-22 at 20.26.20.png`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Screen%20Shot%202020-07-22%20at%2020.26.20.png) A screenshot saved at 20:26:20 while we worked through the July 22 image reduction.
-- [`Screen Shot 2020-07-22 at 20.44.35.png`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Screen%20Shot%202020-07-22%20at%2020.44.35.png) A screenshot saved at 20:44:35 while we worked through the July 22 image reduction.
-- [`Screen Shot 2020-07-22 at 20.49.06.png`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Screen%20Shot%202020-07-22%20at%2020.49.06.png) A screenshot saved at 20:49:06 while we worked through the July 22 image reduction.
-- [`Screen Shot 2020-07-22 at 20.55.12.png`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Screen%20Shot%202020-07-22%20at%2020.55.12.png) A screenshot saved at 20:55:12 while we worked through the July 22 image reduction.
-- [`Screen Shot 2020-07-22 at 21.01.06.png`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Screen%20Shot%202020-07-22%20at%2021.01.06.png) A screenshot saved at 21:01:06 while we worked through the July 22 image reduction.
-- [`Screen Shot 2020-07-22 at 21.04.28.png`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Screen%20Shot%202020-07-22%20at%2021.04.28.png) A screenshot saved at 21:04:28 while we worked through the July 22 image reduction.
-- [`Screen Shot 2020-07-22 at 21.10.21.png`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Screen%20Shot%202020-07-22%20at%2021.10.21.png) A screenshot saved at 21:10:21 while we worked through the July 22 image reduction.
-- [`Screen Shot 2020-07-22 at 21.16.17.png`](data/reduction-notes/0722%20CUB10%202003GE42%20Data%20Reduction/Screen%20Shot%202020-07-22%20at%2021.16.17.png) A screenshot saved at 21:16:17 while we worked through the July 22 image reduction.
-- [`July 18 Data reduction.docx`](data/reduction-notes/July%2018%20Data%20reduction.docx) Our notes on reducing the July 18 images.
-- [`Magnitude Determination 1 - email copy.xlsx`](data/reduction-notes/Magnitude%20Determination%201%20-%20email%20copy.xlsx) The copy of our magnitude calculations that I sent to Cole.
-
-### Our Minor Planet Center submission
-
-- [`CUB.10.MPC.txt`](data/mpc/CUB.10.MPC.txt) Our formatted observation records for the Minor Planet Center.
-- [`CUB.10.MPC.zip`](data/mpc/CUB.10.MPC.zip) The original ZIP Cole sent with the two Minor Planet Center text files.
-- [`CUB.10.XXX.txt`](data/mpc/CUB.10.XXX.txt) The other text file included with our team’s Minor Planet Center submission.
-
-### SSP course references
-
-- [`2020testOutput.txt`](references/2020testOutput.txt) The course’s expected orbit calculation for the test file, so I can compare it with my output.
-- [`ApPhot code.pdf`](references/ApPhot%20code.pdf) The SSP assignment for writing aperture photometry code.
-- [`AsteroidAstrometryProcessing_AIJ.pdf`](references/AsteroidAstrometryProcessing_AIJ.pdf) The course walkthrough for processing asteroid images and measuring positions in AstroImageJ.
-- [`f and g code.pdf`](references/f%20and%20g%20code.pdf) The assignment notes for calculating the f and g functions in the orbit solution.
-- [`LSPR code.pdf`](references/LSPR%20code.pdf) The course instructions and example for least-squares plate reduction.
-- [`MPC Submission Cookbook.pdf`](references/MPC%20Submission%20Cookbook.pdf) The course guide for formatting and submitting measurements to the Minor Planet Center.
-- [`OD 2020.pdf`](references/OD%202020.pdf) The 2020 SSP orbit-determination packet with the math behind the calculation.
-- [`OD code.pdf`](references/OD%20code.pdf) The original instructions for what to turn in with the orbit-determination code.
-- [`OD_code4_ephemeris.pdf`](references/OD_code4_ephemeris.pdf) The course instructions for predicting coordinates from the orbit.
-- [`OD_code_values_1st_test_case.txt`](references/OD_code_values_1st_test_case.txt) Intermediate numbers for the first orbit-determination test case, useful for checking the calculation step by step.
-- [`orbital_elements_summary.pdf`](references/orbital_elements_summary.pdf) A course reference for the orbital elements and how to calculate them.
-- [`PreliminaryOrbitDetermination.pdf`](references/PreliminaryOrbitDetermination.pdf) The SSP notes on finding a first orbit from a small set of observations.
-- [`scalar_equation_of_Lagrange.pdf`](references/scalar_equation_of_Lagrange.pdf) The SSP notes on the scalar equation I used in the Gauss calculation.
